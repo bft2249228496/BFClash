@@ -33,7 +33,7 @@ void main() {
         plan.desktopEntry,
         '[Desktop Entry]\n'
         'Type=Application\n'
-        'Name=BfClash\n'
+        'Name=BFClash\n'
         'NoDisplay=true\n'
         'Exec="/home/me/Apps/BfClash.AppImage" %u\n'
         'MimeType=x-scheme-handler/clash;x-scheme-handler/clashmeta;'

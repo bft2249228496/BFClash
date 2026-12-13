@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/images/icon.png" width="128" height="128" alt="BfClash Icon" style="border-radius: 28px;">
+  <img src="assets/images/icon.png" width="128" height="128" alt="BFClash Icon" style="border-radius: 28px;">
 </p>
 
-<h1 align="center">BfClash</h1>
+<h1 align="center">BFClash</h1>
 
 <p align="center">
   <strong>A modern, cross-platform Clash proxy client crafted with Precision Telemetry aesthetics.</strong><br>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bft2249228496/BfClash/releases"><img src="https://img.shields.io/github/v/release/bft2249228496/BfClash?style=flat-square&color=10B981" alt="Latest Release"></a>
-  <a href="https://github.com/bft2249228496/BfClash/releases"><img src="https://img.shields.io/github/downloads/bft2249228496/BfClash/total?style=flat-square&logo=github&color=0E7490" alt="Downloads"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/bft2249228496/BfClash?style=flat-square&color=334155" alt="License"></a>
+  <a href="https://github.com/bft2249228496/BFClash/releases"><img src="https://img.shields.io/github/v/release/bft2249228496/BFClash?style=flat-square&color=10B981" alt="Latest Release"></a>
+  <a href="https://github.com/bft2249228496/BFClash/releases"><img src="https://img.shields.io/github/downloads/bft2249228496/BFClash/total?style=flat-square&logo=github&color=0E7490" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bft2249228496/BFClash?style=flat-square&color=334155" alt="License"></a>
 </p>
 
 ---
@@ -297,7 +297,7 @@ All **12 Precision Telemetry themes** (dark & light modes, plus custom color see
 
 ## 📥 Download & Install
 
-Grab the latest prebuilt installers from [GitHub Releases](https://github.com/bft2249228496/BfClash/releases):
+Grab the latest prebuilt installers from [GitHub Releases](https://github.com/bft2249228496/BFClash/releases):
 
 | Platform / Arch | Package | Recommended For |
 | :--- | :--- | :--- |
@@ -307,13 +307,13 @@ Grab the latest prebuilt installers from [GitHub Releases](https://github.com/bf
 | **Android (ARMv7)** | `.apk` | Legacy 32-bit Android devices |
 | **Android (x86_64)** | `.apk` | PC Android emulators, VMs, or x86 tablets |
 
-On a Mac, open `BfClash-<version>-macos-arm64.dmg` and drag BfClash into Applications. If you download the `.zip`, extract it and move `BfClash.app` into Applications.
+On a Mac, open `BfClash-<version>-macos-arm64.dmg` and drag BFClash into Applications. If you download the `.zip`, extract it and move `BfClash.app` into Applications.
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **UI Framework**: [Flutter](https://flutter.dev/) (Material 3 + BfClash Precision Telemetry visual system)
+- **UI Framework**: [Flutter](https://flutter.dev/) (Material 3 + BFClash Precision Telemetry visual system)
 - **State Management**: [Riverpod](https://riverpod.dev/)
 - **Proxy Core**: [Clash.Meta (Mihomo)](https://github.com/MetaCubeX/mihomo) (Go / Rust native bridge)
 - **CI / CD**: GitHub Actions cross-platform build & automated Release pipeline

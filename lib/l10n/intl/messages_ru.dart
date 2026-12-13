@@ -637,9 +637,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Введите содержимое правила",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "Эта система не выдаёт список установленных приложений без разрешения. Предоставьте его, чтобы настроить прокси для отдельных приложений.",
     ),
@@ -1312,7 +1313,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Сервер Sub-Store работает",
     ),
     "subStoreRuntimeMissing": MessageLookupByLibrary.simpleMessage(
-      "Встроенная среда Sub-Store отсутствует. Переустановите BfClash или используйте удалённый сервер.",
+      "Встроенная среда Sub-Store отсутствует. Переустановите BFClash или используйте удалённый сервер.",
     ),
     "subStoreScriptMissing": MessageLookupByLibrary.simpleMessage(
       "Файлы сервера Sub-Store отсутствуют. Переустановите BfClash.",
@@ -1530,7 +1531,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Не удалось завершить обновление",
     ),
     "windowsPortableUpdateHint": MessageLookupByLibrary.simpleMessage(
-      "Контроль приложений включён, поэтому обновление применяется перезаписью установленных файлов без запуска установщика. После загрузки BfClash перезапустится сам; профили, подписки и настройки не затрагиваются.",
+      "Контроль приложений включён, поэтому обновление применяется перезаписью установленных файлов без запуска установщика. После загрузки BFClash перезапустится сам; профили, подписки и настройки не затрагиваются.",
     ),
     "windowsUnsignedUpdateBlocked": MessageLookupByLibrary.simpleMessage(
       "Пакет обновления не подписан. Контроль приложений включён либо его состояние не удалось проверить. Обновление остановлено до запуска установщика и выхода из BfClash. Требуется сборка с доверенной подписью; не отключайте защиту Windows.",

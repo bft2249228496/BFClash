@@ -97,7 +97,7 @@ class AppTray implements TrayPort {
           ),
           isTemplate: isMacOS,
         ),
-        toolTip: system.isWindows ? WindowsChannelConfig.appName : appName,
+        toolTip: system.isWindows ? WindowsChannelConfig.appName : displayAppName,
         menu: _buildMenu(trayState: trayState, read: read),
       ),
     );

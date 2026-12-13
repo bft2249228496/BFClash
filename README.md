@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/images/icon.png" width="128" height="128" alt="BfClash Icon" style="border-radius: 28px;">
+  <img src="assets/images/icon.png" width="128" height="128" alt="BFClash Icon" style="border-radius: 28px;">
 </p>
 
-<h1 align="center">BfClash</h1>
+<h1 align="center">BFClash</h1>
 
 <p align="center">
   <strong>A modern, elegant cross-platform Clash proxy client with Precision Telemetry aesthetics.</strong><br>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/bft2249228496/BfClash/releases"><img src="https://img.shields.io/github/v/release/bft2249228496/BfClash?style=flat-square&color=10B981" alt="Latest Release"></a>
-  <a href="https://github.com/bft2249228496/BfClash/releases"><img src="https://img.shields.io/github/downloads/bft2249228496/BfClash/total?style=flat-square&logo=github&color=0E7490" alt="Downloads"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/bft2249228496/BfClash?style=flat-square&color=334155" alt="License"></a>
+  <a href="https://github.com/bft2249228496/BFClash/releases"><img src="https://img.shields.io/github/v/release/bft2249228496/BFClash?style=flat-square&color=10B981" alt="Latest Release"></a>
+  <a href="https://github.com/bft2249228496/BFClash/releases"><img src="https://img.shields.io/github/downloads/bft2249228496/BFClash/total?style=flat-square&logo=github&color=0E7490" alt="Downloads"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/bft2249228496/BFClash?style=flat-square&color=334155" alt="License"></a>
 </p>
 
 ---
@@ -296,7 +296,7 @@
 
 ## 📥 快速下载 (Download & Install)
 
-你可以前往 [GitHub Releases](https://github.com/bft2249228496/BfClash/releases) 获取各平台的最新预编译安装包：
+你可以前往 [GitHub Releases](https://github.com/bft2249228496/BFClash/releases) 获取各平台的最新预编译安装包：
 
 | 平台 / 架构 | 安装包类型 | 适用设备说明 |
 | :--- | :--- | :--- |
@@ -306,13 +306,13 @@
 | **Android (ARMv7)** | `.apk` | 适用于老旧 32 位安卓机型或特定嵌入式设备 |
 | **Android (x86_64)** | `.apk` | 适用于 PC 安卓模拟器、虚拟机或 x86 平板 |
 
-在 Mac 上，打开 `BfClash-<版本>-macos-arm64.dmg`，将 BfClash 拖入「应用程序」文件夹。使用 `.zip` 时，解压后将 `BfClash.app` 移入「应用程序」。
+在 Mac 上，打开 `BfClash-<版本>-macos-arm64.dmg`，将 BFClash 拖入「应用程序」文件夹。使用 `.zip` 时，解压后将 `BfClash.app` 移入「应用程序」。
 
 ---
 
 ## 🛠️ 项目架构与技术栈 (Tech Stack)
 
-- **UI 框架**：[Flutter](https://flutter.dev/) (Material 3 + BfClash 自研 Party 霓虹视觉系统)
+- **UI 框架**：[Flutter](https://flutter.dev/) (Material 3 + BFClash 自研 Party 霓虹视觉系统)
 - **状态管理**：[Riverpod](https://riverpod.dev/) (高效响应式单向数据流)
 - **底层内核**：[Clash.Meta (Mihomo)](https://github.com/MetaCubeX/mihomo) (Go / Rust 桥接动态库)
 - **自动化构建**：GitHub Actions 6 阶段矩阵交叉编译与自动 Release 部署

@@ -3805,10 +3805,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Helper service unavailable; TUN mode cannot be enabled. Reinstall BfClash to restore it.`
+  /// `Helper service unavailable; TUN mode cannot be enabled. Reinstall BFClash to restore it.`
   String get helperCorruptTip {
     return Intl.message(
-      'Helper service unavailable; TUN mode cannot be enabled. Reinstall BfClash to restore it.',
+      'Helper service unavailable; TUN mode cannot be enabled. Reinstall BFClash to restore it.',
       name: 'helperCorruptTip',
       desc: '',
       args: [],
@@ -3825,10 +3825,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Windows Smart App Control blocked BfClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start BfClash again. Smart App Control cannot be turned back on without reinstalling Windows.`
+  /// `Windows Smart App Control blocked BfClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start BFClash again. Smart App Control cannot be turned back on without reinstalling Windows.`
   String get coreBlockedBySmartAppControlTip {
     return Intl.message(
-      'Windows Smart App Control blocked BfClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start BfClash again. Smart App Control cannot be turned back on without reinstalling Windows.',
+      'Windows Smart App Control blocked BfClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start BFClash again. Smart App Control cannot be turned back on without reinstalling Windows.',
       name: 'coreBlockedBySmartAppControlTip',
       desc: '',
       args: [],
@@ -5445,10 +5445,10 @@ class AppLocalizations {
     );
   }
 
-  /// `The bundled Sub-Store runtime is missing. Reinstall BfClash or use a remote backend.`
+  /// `The bundled Sub-Store runtime is missing. Reinstall BFClash or use a remote backend.`
   String get subStoreRuntimeMissing {
     return Intl.message(
-      'The bundled Sub-Store runtime is missing. Reinstall BfClash or use a remote backend.',
+      'The bundled Sub-Store runtime is missing. Reinstall BFClash or use a remote backend.',
       name: 'subStoreRuntimeMissing',
       desc: '',
       args: [],
@@ -5680,10 +5680,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Smart App Control is on, so this update replaces the installed files directly instead of running the installer, which avoids the blocked-installer error. BfClash restarts itself after the download; your profiles, subscriptions and settings are untouched.`
+  /// `Smart App Control is on, so this update replaces the installed files directly instead of running the installer, which avoids the blocked-installer error. BFClash restarts itself after the download; your profiles, subscriptions and settings are untouched.`
   String get windowsPortableUpdateHint {
     return Intl.message(
-      'Smart App Control is on, so this update replaces the installed files directly instead of running the installer, which avoids the blocked-installer error. BfClash restarts itself after the download; your profiles, subscriptions and settings are untouched.',
+      'Smart App Control is on, so this update replaces the installed files directly instead of running the installer, which avoids the blocked-installer error. BFClash restarts itself after the download; your profiles, subscriptions and settings are untouched.',
       name: 'windowsPortableUpdateHint',
       desc: '',
       args: [],
