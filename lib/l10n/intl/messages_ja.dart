@@ -298,7 +298,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "core": MessageLookupByLibrary.simpleMessage("コア"),
     "coreBlockedByPolicyTip": m0,
     "coreBlockedBySmartAppControlTip": MessageLookupByLibrary.simpleMessage(
-      "Windows のスマート アプリ コントロールが、署名されていない BfClashCore.exe をブロックしました。Windows セキュリティ → アプリとブラウザーの制御 → スマート アプリ コントロールの設定で「オフ」を選び、BfClash を再起動してください。一度オフにすると、Windows を再インストールしない限り再度オンにはできません。",
+      "Windows のスマート アプリ コントロールが、署名されていない BfClashCore.exe をブロックしました。Windows セキュリティ → アプリとブラウザーの制御 → スマート アプリ コントロールの設定で「オフ」を選び、BFClash を再起動してください。一度オフにすると、Windows を再インストールしない限り再度オンにはできません。",
     ),
     "coreStatus": MessageLookupByLibrary.simpleMessage("コアの状態"),
     "country": MessageLookupByLibrary.simpleMessage("地域"),
@@ -460,7 +460,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage("スクリプト設定へ移動"),
     "hasCacheChange": MessageLookupByLibrary.simpleMessage("変更をキャッシュしますか？"),
     "helperCorruptTip": MessageLookupByLibrary.simpleMessage(
-      "Helper サービスが利用できないため、TUN モードを有効にできません。BfClash を再インストールしてください。",
+      "Helper サービスが利用できないため、TUN モードを有効にできません。BFClash を再インストールしてください。",
     ),
     "hideFromList": MessageLookupByLibrary.simpleMessage("リストから隠す"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("パスワードを隠す"),
@@ -1049,10 +1049,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Sub-Store バックエンドは実行中です",
     ),
     "subStoreRuntimeMissing": MessageLookupByLibrary.simpleMessage(
-      "内蔵の Sub-Store 実行環境がありません。BfClash を再インストールするか、リモートバックエンドを使用してください。",
+      "内蔵の Sub-Store 実行環境がありません。BFClash を再インストールするか、リモートバックエンドを使用してください。",
     ),
     "subStoreScriptMissing": MessageLookupByLibrary.simpleMessage(
-      "Sub-Store のバックエンドファイルがありません。BfClash を再インストールしてください。",
+      "Sub-Store のバックエンドファイルがありません。BFClash を再インストールしてください。",
     ),
     "subStoreStartFailed": MessageLookupByLibrary.simpleMessage(
       "Sub-Store バックエンドを起動できません",
@@ -1218,7 +1218,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "スマート アプリ コントロールが有効なため、インストーラーを実行せず、インストール済みファイルを上書きする方式で更新します。ダウンロード後に自動で再起動します。プロファイルや購読、設定は変更されません。",
     ),
     "windowsUnsignedUpdateBlocked": MessageLookupByLibrary.simpleMessage(
-      "この更新パッケージは未署名です。アプリ制御が有効、または状態を確認できません。インストーラーの起動と BfClash の終了前に更新を停止しました。信頼された署名付きビルドが必要です。Windows の保護を有効のままにしてください。",
+      "この更新パッケージは未署名です。アプリ制御が有効、または状態を確認できません。インストーラーの起動と BFClash の終了前に更新を停止しました。信頼された署名付きビルドが必要です。Windows の保護を有効のままにしてください。",
     ),
     "windowsUnsignedUpdateConfirm": MessageLookupByLibrary.simpleMessage(
       "この更新パッケージはコード署名されていません。Windows が「不明な発行元」の確認を表示したり、スマート アプリ制御が有効な場合はインストールがブロックされる可能性があります。ダウンロードしてインストールを続行しますか？",

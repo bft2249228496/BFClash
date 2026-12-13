@@ -266,7 +266,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "core": MessageLookupByLibrary.simpleMessage("内核"),
     "coreBlockedByPolicyTip": m0,
     "coreBlockedBySmartAppControlTip": MessageLookupByLibrary.simpleMessage(
-      "Windows 智能应用控制拦截了未签名的 BfClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 BfClash。智能应用控制关闭后无法再开启，除非重装 Windows。",
+      "Windows 智能应用控制拦截了未签名的 BfClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 BFClash。智能应用控制关闭后无法再开启，除非重装 Windows。",
     ),
     "coreStatus": MessageLookupByLibrary.simpleMessage("核心状态"),
     "country": MessageLookupByLibrary.simpleMessage("区域"),
@@ -406,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage("前往配置脚本"),
     "hasCacheChange": MessageLookupByLibrary.simpleMessage("是否缓存修改"),
     "helperCorruptTip": MessageLookupByLibrary.simpleMessage(
-      "Helper 服务不可用，无法启用 TUN 模式，请重新安装 BfClash。",
+      "Helper 服务不可用，无法启用 TUN 模式，请重新安装 BFClash。",
     ),
     "hideFromList": MessageLookupByLibrary.simpleMessage("从列表中隐藏"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("隐藏密码"),
@@ -907,10 +907,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "subStoreRunning": MessageLookupByLibrary.simpleMessage("Sub-Store 后端正在运行"),
     "subStoreRuntimeMissing": MessageLookupByLibrary.simpleMessage(
-      "内置 Sub-Store 运行组件缺失，请重新安装 BfClash，或改用远程后端。",
+      "内置 Sub-Store 运行组件缺失，请重新安装 BFClash，或改用远程后端。",
     ),
     "subStoreScriptMissing": MessageLookupByLibrary.simpleMessage(
-      "Sub-Store 后端文件缺失，请重新安装 BfClash。",
+      "Sub-Store 后端文件缺失，请重新安装 BFClash。",
     ),
     "subStoreStartFailed": MessageLookupByLibrary.simpleMessage(
       "无法启动 Sub-Store 后端",
@@ -1062,7 +1062,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "检测到 Windows 智能应用控制已开启，本次更新改用免安装覆盖方式：下载完成后自动重启并替换程序文件，不会触发安装器拦截；你的配置、订阅与节点数据不受影响。",
     ),
     "windowsUnsignedUpdateBlocked": MessageLookupByLibrary.simpleMessage(
-      "当前更新包未签名。应用控制已启用，或无法确认其状态。已在启动安装器、退出 BfClash 之前停止更新。需要可信签名版本，请保留 Windows 安全保护。",
+      "当前更新包未签名。应用控制已启用，或无法确认其状态。已在启动安装器、退出 BFClash 之前停止更新。需要可信签名版本，请保留 Windows 安全保护。",
     ),
     "windowsUnsignedUpdateConfirm": MessageLookupByLibrary.simpleMessage(
       "此更新包没有代码签名。Windows 可能弹出「未知发布者」确认；若开启了智能应用控制，安装可能被拦截。仍要继续下载并安装吗？",

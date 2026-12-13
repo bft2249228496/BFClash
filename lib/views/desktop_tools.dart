@@ -158,7 +158,7 @@ class DesktopToolsView extends ConsumerWidget {
                       ),
                     (
                       title: labels.about,
-                      subtitle: '${labels.about} BfClash',
+                      subtitle: '${labels.about} BFClash',
                       icon: Icons.info_outline,
                       target: const AboutView(),
                     ),
@@ -213,7 +213,7 @@ String _versionLabel() {
   try {
     return 'v${globalState.packageInfo.version}';
   } on Error {
-    return 'BfClash';
+    return 'BFClash';
   }
 }
 

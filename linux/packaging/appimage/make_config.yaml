@@ -1,4 +1,4 @@
-display_name: BfClash
+display_name: BFClash
 
 icon: ./assets/images/icon.png
 
@@ -15,7 +15,7 @@ keywords:
   - ClashMeta
   - Proxy
 
-generic_name: BfClash
+generic_name: BFClash
 
 categories:
   - Network

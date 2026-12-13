@@ -1,4 +1,6 @@
-# AGENTS.md
+# BFClash
+
+Use BFClash in the UI, conversations and new handoffs. Keep protocol identifiers and storage paths compatible.
 
 This file is the entry point for AI coding agents working in this repository. Keep it small: detailed guidance lives under
 `.agents/`, and discoverable repo skills live under `.agents/skills/*/SKILL.md`.

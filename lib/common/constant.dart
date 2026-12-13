@@ -12,6 +12,7 @@ import 'package:bfclash/enum/enum.dart';
 import 'package:bfclash/models/models.dart';
 import 'package:material_ui/material_ui.dart';
 
+const displayAppName = 'BFClash';
 const appName = 'BfClash';
 final appHelperService = Platform.isWindows
     ? WindowsChannelConfig.helperServiceName
@@ -91,7 +92,7 @@ const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
 const defaultSystemDnsFallback = '223.5.5.5';
 const double dialogCommonWidth = 300;
-const repository = 'bft2249228496/BfClash';
+const repository = 'bft2249228496/BFClash';
 const maxMobileWidth = 600;
 const maxLaptopWidth = 840;
 const defaultTestUrl = 'https://www.gstatic.com/generate_204';

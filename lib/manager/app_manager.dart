@@ -536,7 +536,7 @@ class AppSidebarContainer extends ConsumerWidget {
                                     children: [
                                       Flexible(
                                         child: Text(
-                                          'BfClash',
+                                          'BFClash',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
                                           style: context.textTheme.titleMedium

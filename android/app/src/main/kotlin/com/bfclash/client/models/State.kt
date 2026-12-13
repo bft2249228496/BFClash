@@ -7,7 +7,7 @@ data class SharedState(
     val startTip: String = "Starting VPN...",
     val stopTip: String = "Stopping VPN...",
     val crashlytics: Boolean = true,
-    val currentProfileName: String = "BfClash",
+    val currentProfileName: String = "BFClash",
     val stopText: String = "Stop",
     val onlyStatisticsProxy: Boolean = false,
     val showStopAction: Boolean = true,

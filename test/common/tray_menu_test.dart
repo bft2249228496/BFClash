@@ -186,7 +186,7 @@ void main() {
     expect(showCalls, hasLength(1));
 
     final arguments = showCalls.single.arguments as Map;
-    expect(arguments['toolTip'], appName);
+    expect(arguments['toolTip'], displayAppName);
     expect(arguments['menu'], isNotEmpty);
     final reps = ((arguments['icon'] as Map)['reps'] as List).cast<Map>();
     expect(reps.map((rep) => rep['scale']), containsAll([1.0, 2.0, 3.0, 4.0]));

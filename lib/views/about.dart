@@ -70,7 +70,7 @@ class AboutView extends ConsumerWidget {
       title: appLocalizations.aboutCredits,
       items: [
         ListItem(
-          title: const Text('BfClash'),
+          title: const Text('BFClash'),
           subtitle: Text(
             '${appLocalizations.aboutBaseProject} (chen08209/FlClash)',
           ),
@@ -94,7 +94,7 @@ class AboutView extends ConsumerWidget {
           subtitle: const Text('GNU General Public License v3.0'),
           onTap: () {
             dialogs.openUrl(
-              'https://github.com/bft2249228496/BfClash/blob/main/LICENSE',
+              'https://github.com/bft2249228496/BFClash/blob/main/LICENSE',
             );
           },
           trailing: const Icon(Icons.launch),
@@ -153,7 +153,7 @@ class AboutView extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            appName,
+                            displayAppName,
                             style: Theme.of(context).textTheme.headlineSmall,
                           ),
                           Text(
