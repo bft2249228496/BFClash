@@ -55,6 +55,12 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
 
+  if (!results.wasParsed('env')) {
+    stderr.writeln(
+      'Explicit --env stable, pre or dev is required for packaging.',
+    );
+    exit(2);
+  }
   final env = results['env'] as String;
   final rootDir = Directory.current.path;
   final skipped = packagesNotBuildingAssets(
@@ -119,6 +125,8 @@ Future<void> main(List<String> args) async {
             : current.replaceFirst('    setup:\n', '    setup:\n$line\n'),
       );
     }
+    final candidate = loadYaml(await pubspecFile.readAsString()) as YamlMap;
+    checkPackageChannel(candidate['version'] as String, env);
     result = await _package(
       platform,
       env,
@@ -203,7 +211,6 @@ ArgParser createSetupArgParser() {
   return ArgParser()
     ..addOption(
       'env',
-      defaultsTo: 'pre',
       allowed: ['dev', 'pre', 'stable'],
       help: 'Application environment',
     )
@@ -238,6 +245,15 @@ List<String> createFlutterBuildArgs({
     flutterBuildArgs.add('split-per-abi');
   }
   return flutterBuildArgs;
+}
+
+void checkPackageChannel(String version, String env) {
+  final stable = RegExp(r'^\d+\.\d+\.\d+\+\d+$').hasMatch(version);
+  final pre = RegExp(r'^\d+\.\d+\.\d+-(beta|rc)\.\d+\+\d+$').hasMatch(version);
+  if ((env == 'stable' && stable) || (env == 'pre' && pre) || env == 'dev') {
+    return;
+  }
+  throw StateError('Refusing to package $version with APP_ENV=$env');
 }
 
 Map<String, String> createBuildEnvironment(String env) {

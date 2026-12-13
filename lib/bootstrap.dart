@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:bfclash/common/boot_guard.dart';
 import 'package:bfclash/common/boot_record.dart';
+import 'package:bfclash/common/build_channel.dart';
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/common/launch.dart';
 import 'package:bfclash/common/migration.dart';
@@ -38,10 +39,7 @@ class Bootstrap {
   BootDecision _bootDecision = const BootDecision();
 
   Future<ProviderContainer> init(int version) async {
-    globalState.appEnv = const String.fromEnvironment(
-      'APP_ENV',
-      defaultValue: 'pre',
-    );
+    globalState.appEnv = compiledAppEnvironment();
     windowPort = window;
     trayPort = appTray;
     navigationPort = navigation;

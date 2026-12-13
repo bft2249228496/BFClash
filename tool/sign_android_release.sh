@@ -17,6 +17,15 @@ expected="$(cat "$identity/release-cert.sha256")"
 
 for apk in "$@"; do
   test -f "$apk"
+  badging="$("$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$apk")"
+  identity_line="${badging%%$'\n'*}"
+  case "$identity_line" in
+    *"versionName='"*"-beta."*) channel=pre; package=com.lansway.client.beta ;;
+    *"versionName='"*"-rc."*) channel=pre; package=com.bfclash.client ;;
+    *) channel=stable; package=com.bfclash.client ;;
+  esac
+  [[ "$identity_line" == "package: name='$package' "* ]] || exit 1
+  python3 "$root/tool/verify_build_channel.py" "$channel" "$apk"
   entries="$(unzip -Z1 "$apk")"
   abi="$(awk -F / '$1 == "lib" && $3 == "libapp.so" {print $2}' <<< "$entries")"
   case "$abi" in armeabi-v7a|arm64-v8a|x86_64) ;; *) exit 1 ;; esac
