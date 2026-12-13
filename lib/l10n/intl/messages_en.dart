@@ -1265,7 +1265,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "The bundled Sub-Store runtime is missing. Reinstall BFClash or use a remote backend.",
     ),
     "subStoreScriptMissing": MessageLookupByLibrary.simpleMessage(
-      "The Sub-Store backend files are missing. Reinstall BfClash.",
+      "The Sub-Store backend files are missing. Reinstall BFClash.",
     ),
     "subStoreStartFailed": MessageLookupByLibrary.simpleMessage(
       "Unable to start Sub-Store backend",
@@ -1467,7 +1467,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Smart App Control is on, so this update replaces the installed files directly instead of running the installer, which avoids the blocked-installer error. BFClash restarts itself after the download; your profiles, subscriptions and settings are untouched.",
     ),
     "windowsUnsignedUpdateBlocked": MessageLookupByLibrary.simpleMessage(
-      "This update package is unsigned. Application Control is enabled, or its state could not be verified. The update was stopped before starting the installer or exiting BfClash. A trusted signed build is required; keep Windows protection enabled.",
+      "This update package is unsigned. Application Control is enabled, or its state could not be verified. The update was stopped before starting the installer or exiting BFClash. A trusted signed build is required; keep Windows protection enabled.",
     ),
     "windowsUnsignedUpdateConfirm": MessageLookupByLibrary.simpleMessage(
       "This update package has no code signature. Windows may show an \"unknown publisher\" confirmation, or block the installation if Smart App Control is on. Continue to download and install?",

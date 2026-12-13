@@ -380,7 +380,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "core": MessageLookupByLibrary.simpleMessage("Ядро"),
     "coreBlockedByPolicyTip": m0,
     "coreBlockedBySmartAppControlTip": MessageLookupByLibrary.simpleMessage(
-      "Smart App Control в Windows заблокировал неподписанный BfClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите BfClash. Повторно включить Smart App Control без переустановки Windows нельзя.",
+      "Smart App Control в Windows заблокировал неподписанный BfClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите BFClash. Повторно включить Smart App Control без переустановки Windows нельзя.",
     ),
     "coreStatus": MessageLookupByLibrary.simpleMessage("Статус ядра"),
     "country": MessageLookupByLibrary.simpleMessage("Регион"),
@@ -586,7 +586,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Кэшировать изменения?",
     ),
     "helperCorruptTip": MessageLookupByLibrary.simpleMessage(
-      "Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите BfClash.",
+      "Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите BFClash.",
     ),
     "hideFromList": MessageLookupByLibrary.simpleMessage("Скрыть из списка"),
     "hidePassword": MessageLookupByLibrary.simpleMessage("Скрыть пароль"),
@@ -1315,7 +1315,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Встроенная среда Sub-Store отсутствует. Переустановите BFClash или используйте удалённый сервер.",
     ),
     "subStoreScriptMissing": MessageLookupByLibrary.simpleMessage(
-      "Файлы сервера Sub-Store отсутствуют. Переустановите BfClash.",
+      "Файлы сервера Sub-Store отсутствуют. Переустановите BFClash.",
     ),
     "subStoreStartFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось запустить сервер Sub-Store",
@@ -1533,7 +1533,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Контроль приложений включён, поэтому обновление применяется перезаписью установленных файлов без запуска установщика. После загрузки BFClash перезапустится сам; профили, подписки и настройки не затрагиваются.",
     ),
     "windowsUnsignedUpdateBlocked": MessageLookupByLibrary.simpleMessage(
-      "Пакет обновления не подписан. Контроль приложений включён либо его состояние не удалось проверить. Обновление остановлено до запуска установщика и выхода из BfClash. Требуется сборка с доверенной подписью; не отключайте защиту Windows.",
+      "Пакет обновления не подписан. Контроль приложений включён либо его состояние не удалось проверить. Обновление остановлено до запуска установщика и выхода из BFClash. Требуется сборка с доверенной подписью; не отключайте защиту Windows.",
     ),
     "windowsUnsignedUpdateConfirm": MessageLookupByLibrary.simpleMessage(
       "Этот пакет обновления не имеет цифровой подписи. Windows может запросить подтверждение «неизвестный издатель» или заблокировать установку, если включён контроль приложений. Продолжить загрузку и установку?",

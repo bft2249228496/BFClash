@@ -137,7 +137,7 @@ class SubStoreBackendService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("BfClash Sub-Store")
+            .setContentTitle("BFClash Sub-Store")
             .setContentText("Local backend is available at ${SubStoreBackendController.ENDPOINT}")
             .setContentIntent(pendingIntent)
             .setOngoing(true)
