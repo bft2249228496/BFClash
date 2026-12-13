@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from verify_build_channel import check as check_channel
+
 SPARKLE = "http://www.andymatuschak.org/xml-namespaces/sparkle"
 ET.register_namespace("sparkle", SPARKLE)
 
@@ -22,6 +24,7 @@ def make_feed(version: str, archive: Path, signature: str) -> str:
     if len(base64.b64decode(signature, validate=True)) != 64:
         raise ValueError("Expected a Sparkle Ed25519 signature")
     beta = "-beta." in release
+    check_channel(archive, "pre" if beta else "stable")
     bundle_name = "BfClash Beta" if beta else "BfClash"
     bundle_id = "com.bfclash.client.beta" if beta else "com.bfclash.client"
     with zipfile.ZipFile(archive) as update:

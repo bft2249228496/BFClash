@@ -160,3 +160,13 @@ ZIP 组件在独立进程中完成加载检查后，更新器先通知仍在运�
 用户数据备份在复制前应用源数据目录的访问权限并阻断安装目录权限继承；成功备份只保留最近两次。准备失败且旧版仍运行时清理暂存文件，已确认回滚成功后清理该次失败文件；恢复失败时保留全部恢复材料。
 
 更新仅恢复更新前的代理运行状态，不改动用户的 `autoRun` 偏好。客户端在准备完成、退出之前采样最新运行意图；新版完成配置初始化后使用协议 2 确认。回滚到支持协议 2 的客户端时也通过初始化确认并恢复运行意图，旧客户端保留窗口恢复兼容路径。
+
+## 正式包环境验收
+
+从同一提交导出各平台独立构建目录，写入本次批准的正式版本和递增构建号。保留原签名身份。不要复用上次的安装包或改名发布。
+
+1. 运行 python3 tool/test_build_channel.py，验证遗漏、冲突参数会导致生产编译失败。运行 flutter test test/common/build_channel_test.dart。正式版要求 APP_ENV=stable 且 APP_BETA=false。测试包要求 APP_ENV=pre 且 APP_BETA=true。
+2. Android、macOS 分别执行 bash tool/build_stable.sh android 或 bash tool/build_stable.sh macos。Windows 执行 dart setup.dart windows --env stable --targets exe,zip，并使用 tool/check_windows_package_version.ps1 检查生成的主程序和 data/app.so。
+3. 运行 python3 tool/verify_build_channel.py stable 后接本次签名 APK、Mac 和 Windows ZIP 路径。安装器解包及 DMG 只读挂载后，核对其中的 Dart AOT 与已验 ZIP 一致。必须通过各平台版本、身份、签名及更新入口检查。
+4. 从上一版覆盖升级，检查实际启动画面。正式版出现 PRE、DEV 或 DEBUG 时禁止发布。保留原图和构建记录，再检查更新通道与用户数据。发布后回读线上所有附件摘要及正式清单。
+5. 在 Mac 上执行 swift tool/check_stable_banner.swift 升级启动原图.png 检查 Android 原图左右上角的红色斜条。视觉检查只做补充，还需核对包内环境、界面内容和应用确实已启动。
