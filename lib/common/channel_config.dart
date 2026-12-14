@@ -4,7 +4,7 @@ class WindowsChannelConfig {
     defaultValue: false,
   );
 
-  static String get appName => isBeta ? 'BfClash Beta' : 'BfClash';
+  static String get appName => isBeta ? 'BFClash Beta' : 'BFClash';
   static String get appId => isBeta
       ? 'A19F870C-739B-4FA0-A39B-67E082DEBF01'
       : '728B3532-C74B-4870-9068-BE70FE12A3E6';

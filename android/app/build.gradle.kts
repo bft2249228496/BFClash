@@ -40,7 +40,7 @@ android {
     // Beta 包名继续沿用旧品牌标识：存量测试用户以此为升级身份，
     // 改动会让他们的下一次更新变成"装了另一个应用"而非覆盖升级。
     val appPackageId = if (isBeta) "com.lansway.client.beta" else "com.bfclash.client"
-    val appDisplayName = if (isBeta) "BfClash Beta" else "BfClash"
+    val appDisplayName = if (isBeta) "BFClash Beta" else "BFClash"
 
     defaultConfig {
         applicationId = appPackageId

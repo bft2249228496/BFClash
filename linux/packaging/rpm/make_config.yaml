@@ -1,4 +1,4 @@
-display_name: BfClash
+display_name: BFClash
 
 packager: chen08209
 packagerEmail: chen08209@gmail.com
@@ -43,7 +43,7 @@ keywords:
   - ClashMeta
   - Proxy
 
-generic_name: BfClash
+generic_name: BFClash
 
 group: Applications/Internet
 

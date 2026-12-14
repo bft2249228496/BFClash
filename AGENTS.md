@@ -1,4 +1,6 @@
-# AGENTS.md
+# BFClash
+
+Use BFClash in the UI, conversations and new handoffs. Keep protocol identifiers and storage paths compatible.
 
 This file is the entry point for AI coding agents working in this repository. Keep it small: detailed guidance lives under
 `.agents/`, and discoverable repo skills live under `.agents/skills/*/SKILL.md`.
@@ -54,3 +56,10 @@ Read these only when the task touches their area:
 
 Use repo skills from `.agents/skills/` when a task matches their descriptions. Current skills cover localization,
 provider tests, UI work, and core/platform changes.
+
+## Release channel checks
+
+For distribution follow docs/release-versioning.md. Never rely on the Flutter
+release mode alone. Run python3 tool/test_build_channel.py and verify the
+compiled channel inside each final artifact. Check the real upgraded UI for
+PRE, DEV or DEBUG before making a stable release public. Stop on any mismatch.

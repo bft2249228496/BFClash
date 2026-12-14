@@ -1,4 +1,4 @@
-display_name: BfClash
+display_name: BFClash
 package_name: bfclash
 maintainer:
   name: chen08209
@@ -35,7 +35,7 @@ keywords:
   - ClashMeta
   - Proxy
 
-generic_name: BfClash
+generic_name: BFClash
 
 categories:
   - Network

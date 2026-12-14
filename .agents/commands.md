@@ -11,10 +11,10 @@ git submodule update --init --recursive
 Full package build, including Go core, Flutter, and packaging, runs through `setup.dart`:
 
 ```bash
-dart setup.dart macos
-dart setup.dart linux
-dart setup.dart windows
-dart setup.dart android
+dart setup.dart macos --env stable
+dart setup.dart linux --env stable
+dart setup.dart windows --env stable
+dart setup.dart android --env stable
 ```
 
 The Go core and the Rust helper build automatically: Flutter runs
