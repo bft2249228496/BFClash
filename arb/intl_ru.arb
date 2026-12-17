@@ -740,5 +740,14 @@
   "delayHandshakeFailure": "Ошибка рукопожатия",
   "delayNodeMissing": "Узел не найден",
   "delayCoreUnavailable": "Ядро недоступно",
-  "delayHttpExpected": "{actual} (ожидалось {expected})"
+  "delayHttpExpected": "{actual} (ожидалось {expected})",
+  "komariUsage": "Трафик Komari",
+  "komariNotice": "Только публичные панели. Адрес хранится и имена сопоставляются на устройстве. Расход и лимит взяты из мониторинга. Дату сброса уточните у провайдера.",
+  "komariError": "Проверьте HTTPS-адрес, публичный доступ и поддержку RPC2.",
+  "komariEmpty": "Нет узлов с лимитом и расходом",
+  "komariTotal": "Расход / лимит",
+  "komariOffline": "Не в сети",
+  "komariForget": "Удалить адрес",
+  "vpsExpand": "Дополнить протоколы VPS в fallback",
+  "vpsExpandHint": "Текущий профиль. Добавляет протоколы по префиксу каждого VPS с сохранением приоритета. Перезагрузите профиль."
 }

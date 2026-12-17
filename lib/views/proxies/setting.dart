@@ -1,3 +1,7 @@
+import 'package:bfclash/common/vps_fallback.dart';
+import 'package:bfclash/providers/state.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:bfclash/views/proxies/komari.dart';
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/common/proxy_provider_sort.dart';
 import 'package:bfclash/enum/enum.dart';
@@ -135,6 +139,32 @@ class ProxiesSetting extends StatelessWidget {
               );
             },
           ),
+        ),
+        Consumer(
+          builder: (context, ref, _) => ListTile(
+            leading: const Icon(Icons.data_usage),
+            title: Text(context.appLocalizations.komariUsage),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              final providers = orderedProviders(
+                ref.read(groupsProvider),
+                ref.read(proxiesStyleSettingProvider).providerOrder,
+              );
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => KomariPage(providers: providers.toList()),
+                ),
+              );
+            },
+          ),
+        ),
+        Consumer(
+          builder: (context, ref, _) {
+            final id = ref.watch(currentProfileProvider)?.id;
+            return id == null
+                ? const SizedBox.shrink()
+                : _ExpandSetting(key: ValueKey(id), id: id);
+          },
         ),
         const _ProviderOrderSetting(),
       ],
@@ -301,7 +331,7 @@ class _ProviderOrderSetting extends ConsumerWidget {
     final groups = ref.watch(groupsProvider);
     final present = proxyProviderLabels(groups);
     final savedAndNew = {...style.providerOrder, ...present};
-    final labels = savedAndNew.where(present.contains).toList();
+    final labels = orderedProviders(groups, style.providerOrder).toList();
     final l10n = context.appLocalizations;
 
     return Padding(
@@ -361,6 +391,46 @@ class _ProviderOrderSetting extends ConsumerWidget {
               ),
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _ExpandSetting extends StatefulWidget {
+  const _ExpandSetting({super.key, required this.id});
+  final int id;
+  @override
+  State<_ExpandSetting> createState() => _ExpandSettingState();
+}
+
+class _ExpandSettingState extends State<_ExpandSetting> {
+  late Future<bool> enabled = expandEnabled(widget.id);
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return FutureBuilder<bool>(
+      future: enabled,
+      builder: (context, snapshot) => SwitchListTile(
+        title: Text(l.vpsExpand),
+        subtitle: Text(l.vpsExpandHint),
+        value: snapshot.data ?? false,
+        onChanged: snapshot.connectionState != ConnectionState.done
+            ? null
+            : (value) {
+                setState(
+                  () => enabled = SharedPreferencesAsync()
+                      .setBool(fallbackKey(widget.id), value)
+                      .then((_) => value)
+                      .catchError((Object e) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(
+                            context,
+                          ).showSnackBar(SnackBar(content: Text(e.toString())));
+                        }
+                        return !value;
+                      }),
+                );
+              },
       ),
     );
   }

@@ -50,3 +50,24 @@ List<Proxy> sortProxiesByProvider(
     ...unclassified,
   ];
 }
+
+Set<String> orderedProviders(List<Group> groups, List<String> saved) {
+  final present = proxyProviderLabels(groups);
+  final current = {...saved.where(present.contains), ...present};
+  final fallback = groups.where((g) => g.type == GroupType.Fallback).toList();
+  for (final group in fallback) {
+    final labels = group.all.map(proxyProviderLabel).nonNulls.toSet();
+    if (labels.length < 2 ||
+        !labels.every(
+          (label) => fallback.any((g) => g.name.startsWith('$label ')),
+        )) {
+      continue;
+    }
+    final first = current.take(labels.length).toSet();
+    if (first.containsAll(labels) && saved.toSet().containsAll(labels)) {
+      return current;
+    }
+    return {...labels, ...current};
+  }
+  return current;
+}

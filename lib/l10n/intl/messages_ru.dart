@@ -637,9 +637,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Введите содержимое правила",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "Эта система не выдаёт список установленных приложений без разрешения. Предоставьте его, чтобы настроить прокси для отдельных приложений.",
     ),
@@ -682,6 +683,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "Интервал TCP keep-alive",
     ),
     "key": MessageLookupByLibrary.simpleMessage("Ключ"),
+    "komariEmpty": MessageLookupByLibrary.simpleMessage(
+      "Нет узлов с лимитом и расходом",
+    ),
+    "komariError": MessageLookupByLibrary.simpleMessage(
+      "Проверьте HTTPS-адрес, публичный доступ и поддержку RPC2.",
+    ),
+    "komariForget": MessageLookupByLibrary.simpleMessage("Удалить адрес"),
+    "komariNotice": MessageLookupByLibrary.simpleMessage(
+      "Только публичные панели. Адрес хранится и имена сопоставляются на устройстве. Расход и лимит взяты из мониторинга. Дату сброса уточните у провайдера.",
+    ),
+    "komariOffline": MessageLookupByLibrary.simpleMessage("Не в сети"),
+    "komariTotal": MessageLookupByLibrary.simpleMessage("Расход / лимит"),
+    "komariUsage": MessageLookupByLibrary.simpleMessage("Трафик Komari"),
     "language": MessageLookupByLibrary.simpleMessage("Язык"),
     "later": MessageLookupByLibrary.simpleMessage("Позже"),
     "launchInterrupted": MessageLookupByLibrary.simpleMessage(
@@ -1518,6 +1532,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage(
       "Изменения вступят в силу после перезапуска VPN",
+    ),
+    "vpsExpand": MessageLookupByLibrary.simpleMessage(
+      "Дополнить протоколы VPS в fallback",
+    ),
+    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
+      "Текущий профиль. Добавляет протоколы по префиксу каждого VPS с сохранением приоритета. Перезагрузите профиль.",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "Настройка WebDAV",

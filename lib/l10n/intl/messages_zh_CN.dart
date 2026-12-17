@@ -473,6 +473,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "justNow": MessageLookupByLibrary.simpleMessage("刚刚"),
     "keepAliveIntervalDesc": MessageLookupByLibrary.simpleMessage("TCP保持活动间隔"),
     "key": MessageLookupByLibrary.simpleMessage("键"),
+    "komariEmpty": MessageLookupByLibrary.simpleMessage("没有同时提供额度和累计量的节点"),
+    "komariError": MessageLookupByLibrary.simpleMessage(
+      "请检查 HTTPS 地址、公开访问权限和 RPC2 支持。",
+    ),
+    "komariForget": MessageLookupByLibrary.simpleMessage("清除地址"),
+    "komariNotice": MessageLookupByLibrary.simpleMessage(
+      "仅读取公开面板，地址保存在本机。按名称在本地匹配服务商。累计量和额度来自监控，重置周期以服务商账单为准。",
+    ),
+    "komariOffline": MessageLookupByLibrary.simpleMessage("离线"),
+    "komariTotal": MessageLookupByLibrary.simpleMessage("累计 / 额度"),
+    "komariUsage": MessageLookupByLibrary.simpleMessage("Komari 流量"),
     "language": MessageLookupByLibrary.simpleMessage("语言"),
     "later": MessageLookupByLibrary.simpleMessage("稍后"),
     "launchInterrupted": MessageLookupByLibrary.simpleMessage("启动未完成"),
@@ -1052,6 +1063,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "通过VpnService自动路由系统所有流量",
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage("重启VPN后改变生效"),
+    "vpsExpand": MessageLookupByLibrary.simpleMessage("补齐自建 VPS 自动组协议"),
+    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
+      "仅当前配置。按同名前缀补入各 VPS 的其他协议，保持原优先级。重新加载配置后生效。",
+    ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV配置"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("白名单模式"),
     "windowsPortableUpdateFailedBody": m31,

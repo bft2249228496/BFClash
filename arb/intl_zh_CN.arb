@@ -740,5 +740,14 @@
   "delayHandshakeFailure": "握手失败",
   "delayNodeMissing": "节点已不存在",
   "delayCoreUnavailable": "内核不可用",
-  "delayHttpExpected": "{actual}（预期 {expected}）"
+  "delayHttpExpected": "{actual}（预期 {expected}）",
+  "komariUsage": "Komari 流量",
+  "komariNotice": "仅读取公开面板，地址保存在本机。按名称在本地匹配服务商。累计量和额度来自监控，重置周期以服务商账单为准。",
+  "komariError": "请检查 HTTPS 地址、公开访问权限和 RPC2 支持。",
+  "komariEmpty": "没有同时提供额度和累计量的节点",
+  "komariTotal": "累计 / 额度",
+  "komariOffline": "离线",
+  "komariForget": "清除地址",
+  "vpsExpand": "补齐自建 VPS 自动组协议",
+  "vpsExpandHint": "仅当前配置。按同名前缀补入各 VPS 的其他协议，保持原优先级。重新加载配置后生效。"
 }

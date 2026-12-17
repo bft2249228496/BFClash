@@ -750,5 +750,14 @@
         "type": "String"
       }
     }
-  }
+  },
+  "komariUsage": "Komari traffic",
+  "komariNotice": "Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.",
+  "komariError": "Check the HTTPS address, public access and RPC2 support.",
+  "komariEmpty": "No nodes with both quota and usage",
+  "komariTotal": "Usage / quota",
+  "komariOffline": "Offline",
+  "komariForget": "Forget address",
+  "vpsExpand": "Expand VPS fallback protocols",
+  "vpsExpandHint": "Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply."
 }

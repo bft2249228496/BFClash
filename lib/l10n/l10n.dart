@@ -6239,6 +6239,91 @@ class AppLocalizations {
       args: [actual, expected],
     );
   }
+
+  /// `Komari traffic`
+  String get komariUsage {
+    return Intl.message(
+      'Komari traffic',
+      name: 'komariUsage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.`
+  String get komariNotice {
+    return Intl.message(
+      'Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.',
+      name: 'komariNotice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check the HTTPS address, public access and RPC2 support.`
+  String get komariError {
+    return Intl.message(
+      'Check the HTTPS address, public access and RPC2 support.',
+      name: 'komariError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No nodes with both quota and usage`
+  String get komariEmpty {
+    return Intl.message(
+      'No nodes with both quota and usage',
+      name: 'komariEmpty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Usage / quota`
+  String get komariTotal {
+    return Intl.message(
+      'Usage / quota',
+      name: 'komariTotal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offline`
+  String get komariOffline {
+    return Intl.message('Offline', name: 'komariOffline', desc: '', args: []);
+  }
+
+  /// `Forget address`
+  String get komariForget {
+    return Intl.message(
+      'Forget address',
+      name: 'komariForget',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expand VPS fallback protocols`
+  String get vpsExpand {
+    return Intl.message(
+      'Expand VPS fallback protocols',
+      name: 'vpsExpand',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.`
+  String get vpsExpandHint {
+    return Intl.message(
+      'Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.',
+      name: 'vpsExpandHint',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,3 +1,4 @@
+import 'package:bfclash/common/vps_fallback.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -104,7 +105,9 @@ Future<({String yaml, String md5})> makeRealProfileTask(
 ) async {
   return compute<MakeRealProfileState, ({String yaml, String md5})>(
     _makeRealProfileTask,
-    data,
+    data.proxyGroups.isEmpty && await expandEnabled(data.profileId)
+        ? data.copyWith(rawConfig: expandFallback(data.rawConfig))
+        : data,
   );
 }
 

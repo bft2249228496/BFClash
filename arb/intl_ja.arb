@@ -740,5 +740,14 @@
   "delayHandshakeFailure": "ハンドシェイク失敗",
   "delayNodeMissing": "ノードが見つかりません",
   "delayCoreUnavailable": "コアを利用できません",
-  "delayHttpExpected": "{actual}（期待値 {expected}）"
+  "delayHttpExpected": "{actual}（期待値 {expected}）",
+  "komariUsage": "Komari 通信量",
+  "komariNotice": "公開パネルのみ。アドレスの保存と名前の照合は端末内で行います。累計と上限は監視値です。リセット日は請求書で確認してください。",
+  "komariError": "HTTPS アドレス、公開設定、RPC2 対応を確認してください。",
+  "komariEmpty": "上限と累計があるノードがありません",
+  "komariTotal": "累計 / 上限",
+  "komariOffline": "オフライン",
+  "komariForget": "アドレスを削除",
+  "vpsExpand": "VPS 自動グループのプロトコルを追加",
+  "vpsExpandHint": "現在の設定のみ。同じ接頭辞のプロトコルを VPS ごとに優先順を保って追加します。再読み込みで適用。"
 }

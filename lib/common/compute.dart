@@ -46,7 +46,7 @@ List<Group> computeSort({
   }
 
   final providerRank = sortType == ProxiesSortType.provider
-      ? {...providerOrder, ...proxyProviderLabels(groups)}
+      ? orderedProviders(groups, providerOrder)
       : const <String>{};
 
   return groups.map((group) {

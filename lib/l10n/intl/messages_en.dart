@@ -625,9 +625,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Enter the rule content",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.",
     ),
@@ -672,6 +673,19 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP keep-alive interval",
     ),
     "key": MessageLookupByLibrary.simpleMessage("Key"),
+    "komariEmpty": MessageLookupByLibrary.simpleMessage(
+      "No nodes with both quota and usage",
+    ),
+    "komariError": MessageLookupByLibrary.simpleMessage(
+      "Check the HTTPS address, public access and RPC2 support.",
+    ),
+    "komariForget": MessageLookupByLibrary.simpleMessage("Forget address"),
+    "komariNotice": MessageLookupByLibrary.simpleMessage(
+      "Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.",
+    ),
+    "komariOffline": MessageLookupByLibrary.simpleMessage("Offline"),
+    "komariTotal": MessageLookupByLibrary.simpleMessage("Usage / quota"),
+    "komariUsage": MessageLookupByLibrary.simpleMessage("Komari traffic"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "later": MessageLookupByLibrary.simpleMessage("Later"),
     "launchInterrupted": MessageLookupByLibrary.simpleMessage(
@@ -1454,6 +1468,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage(
       "Changes take effect after restarting the VPN",
+    ),
+    "vpsExpand": MessageLookupByLibrary.simpleMessage(
+      "Expand VPS fallback protocols",
+    ),
+    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
+      "Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.",
     ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "WebDAV configuration",

@@ -545,6 +545,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCPキープアライブ間隔",
     ),
     "key": MessageLookupByLibrary.simpleMessage("キー"),
+    "komariEmpty": MessageLookupByLibrary.simpleMessage("上限と累計があるノードがありません"),
+    "komariError": MessageLookupByLibrary.simpleMessage(
+      "HTTPS アドレス、公開設定、RPC2 対応を確認してください。",
+    ),
+    "komariForget": MessageLookupByLibrary.simpleMessage("アドレスを削除"),
+    "komariNotice": MessageLookupByLibrary.simpleMessage(
+      "公開パネルのみ。アドレスの保存と名前の照合は端末内で行います。累計と上限は監視値です。リセット日は請求書で確認してください。",
+    ),
+    "komariOffline": MessageLookupByLibrary.simpleMessage("オフライン"),
+    "komariTotal": MessageLookupByLibrary.simpleMessage("累計 / 上限"),
+    "komariUsage": MessageLookupByLibrary.simpleMessage("Komari 通信量"),
     "language": MessageLookupByLibrary.simpleMessage("言語"),
     "later": MessageLookupByLibrary.simpleMessage("後で"),
     "launchInterrupted": MessageLookupByLibrary.simpleMessage("起動が完了しませんでした"),
@@ -1208,6 +1219,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "VpnServiceでシステムの全トラフィックを自動的にルーティングします",
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage("変更はVPNの再起動後に有効になります"),
+    "vpsExpand": MessageLookupByLibrary.simpleMessage("VPS 自動グループのプロトコルを追加"),
+    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
+      "現在の設定のみ。同じ接頭辞のプロトコルを VPS ごとに優先順を保って追加します。再読み込みで適用。",
+    ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV設定"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("ホワイトリストモード"),
     "windowsPortableUpdateFailedBody": m31,
