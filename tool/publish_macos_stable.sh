@@ -5,7 +5,7 @@ set -euo pipefail
 tag="v${VERSION%%+*}"
 base="BfClash-${VERSION%%+*}-macos-arm64"
 archive="release/$base.zip"
-feed_branch=macos-update-feed
+feed_path=updates/macos/stable.xml
 
 case "${1:-}" in
   sign)
@@ -60,24 +60,16 @@ PY
     done
 
     test "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" = "$tag"
-    feed_dir="$(mktemp -d)"
-    git worktree add --detach "$feed_dir"
-    trap 'git worktree remove --force "$feed_dir"' EXIT
-    feed_ref="$(git ls-remote origin "refs/heads/$feed_branch")"
-    if [[ -n "$feed_ref" ]]; then
-      git -C "$feed_dir" fetch --no-tags origin "refs/heads/$feed_branch"
-      git -C "$feed_dir" switch --detach FETCH_HEAD
-    else
-      git -C "$feed_dir" switch --orphan "$feed_branch"
+    endpoint="repos/$GITHUB_REPOSITORY/contents/$feed_path"
+    previous="$(gh api "$endpoint?ref=main" --jq .sha)"
+    expected="$(git hash-object "$RUNNER_TEMP/stable.xml")"
+    if [[ "$previous" != "$expected" ]]; then
+      test "$previous" = "$(git rev-parse "$STABLE_SOURCE:$feed_path")"
+      gh api -X PUT "$endpoint" -f branch=main -f sha="$previous" \
+        -f message="chore(release): update macOS feed for $tag [skip ci]" \
+        -f content="$(openssl base64 -A -in "$RUNNER_TEMP/stable.xml")" --jq .commit.sha
     fi
-    cp "$RUNNER_TEMP/stable.xml" "$feed_dir/stable.xml"
-    git -C "$feed_dir" add stable.xml
-    if ! git -C "$feed_dir" diff --cached --quiet; then
-      git -C "$feed_dir" -c user.name='github-actions[bot]' \
-        -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-        commit -m "Publish macOS Stable update feed for $tag"
-      git -C "$feed_dir" push origin "HEAD:refs/heads/$feed_branch"
-    fi
+    test "$(gh api "$endpoint?ref=main" --jq .sha)" = "$expected"
     ;;
 
   *)

@@ -31,6 +31,7 @@ def make_feed(version: str, archive: Path, signature: str) -> str:
         metadata = plistlib.loads(update.read(f"{bundle_name}.app/Contents/Info.plist"))
     if (
         metadata.get("CFBundleIdentifier") != bundle_id
+        or (not beta and metadata.get("SUFeedURL") != "https://raw.githubusercontent.com/bft2249228496/BfClash/main/updates/macos/stable.xml")
         or metadata.get("CFBundleVersion") != build
         or metadata.get("CFBundleShortVersionString") != release.split("-", 1)[0]
     ):

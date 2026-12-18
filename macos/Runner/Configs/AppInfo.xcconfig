@@ -14,5 +14,8 @@ PRODUCT_BUNDLE_IDENTIFIER = com.bfclash.client
 PRODUCT_COPYRIGHT = Copyright © 2023 com.follow. All rights reserved.
 
 BFCLASH_MAC_UPDATE_CHANNEL = stable
+BFCLASH_MAC_FEED_stable = main/updates/macos/stable.xml
+BFCLASH_MAC_FEED_beta = macos-update-feed/beta.xml
+BFCLASH_MAC_FEED_PATH = $(BFCLASH_MAC_FEED_$(BFCLASH_MAC_UPDATE_CHANNEL))
 BFCLASH_MAC_SPARKLE_PUBLIC_KEY =
 #include? "Distribution.generated.xcconfig"

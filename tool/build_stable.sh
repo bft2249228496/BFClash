@@ -16,7 +16,7 @@ case "$1" in
     python3 tool/verify_build_channel.py stable "$app/Contents/Frameworks/App.framework/Versions/A/App"
     plist="$app/Contents/Info.plist"
     [[ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" == com.bfclash.client ]]
-    [[ "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$plist")" == */stable.xml ]]
+    [[ "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$plist")" == "https://raw.githubusercontent.com/bft2249228496/BfClash/main/updates/macos/stable.xml" ]]
     ;;
   *) echo 'Expected android or macos' >&2; exit 2 ;;
 esac

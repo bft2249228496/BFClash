@@ -170,3 +170,9 @@ ZIP 组件在独立进程中完成加载检查后，更新器先通知仍在运�
 3. 运行 python3 tool/verify_build_channel.py stable 后接本次签名 APK、Mac 和 Windows ZIP 路径。安装器解包及 DMG 只读挂载后，核对其中的 Dart AOT 与已验 ZIP 一致。必须通过各平台版本、身份、签名及更新入口检查。
 4. 从上一版覆盖升级，检查实际启动画面。正式版出现 PRE、DEV 或 DEBUG 时禁止发布。保留原图和构建记录，再检查更新通道与用户数据。发布后回读线上所有附件摘要及正式清单。
 5. 在 Mac 上执行 swift tool/check_stable_banner.swift 升级启动原图.png 检查 Android 原图左右上角的红色斜条。视觉检查只做补充，还需核对包内环境、界面内容和应用确实已启动。
+
+### macOS 正式更新清单
+
+从 1.0.29 起，Sparkle 正式版读取 `main` 的 `updates/macos/stable.xml`。先将通过验收的源码合入 main 并打标签，发布正式安装包，核对公开 ZIP 的签名与摘要，再单独提交签名清单到 main。不要移动版本标签。发布脚本会检查清单的旧文件摘要，防止并发覆盖。
+
+`macos-update-feed/stable.xml` 保留指向 1.0.29 的过渡清单，1.0.28 及更早版本可先升级到 1.0.29 再读取新地址。Beta 仍使用 `macos-update-feed/beta.xml`。

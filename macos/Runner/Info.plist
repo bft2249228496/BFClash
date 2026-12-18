@@ -38,7 +38,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/bft2249228496/BfClash/macos-update-feed/$(BFCLASH_MAC_UPDATE_CHANNEL).xml</string>
+	<string>https://raw.githubusercontent.com/bft2249228496/BfClash/$(BFCLASH_MAC_FEED_PATH)</string>
 	<key>SUPublicEDKey</key>
 	<string>$(BFCLASH_MAC_SPARKLE_PUBLIC_KEY)</string>
 	<key>SUVerifyUpdateBeforeExtraction</key>

@@ -90,7 +90,9 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$plist")" = "${VERSION#*+}"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$plist")" = "$base_version"
           test "$(/usr/libexec/PlistBuddy -c 'Print :SUPublicEDKey' "$plist")" = "$SPARKLE_PUBLIC_KEY"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$plist")" = "https://raw.githubusercontent.com/bft2249228496/BfClash/macos-update-feed/$CHANNEL.xml"
+          feed_path=macos-update-feed/beta.xml
+          if [[ "$CHANNEL" == stable ]]; then feed_path=main/updates/macos/stable.xml; fi
+          test "$(/usr/libexec/PlistBuddy -c 'Print :SUFeedURL' "$plist")" = "https://raw.githubusercontent.com/bft2249228496/BfClash/$feed_path"
           test -d "$app/Contents/Frameworks/Sparkle.framework"
           test "$(lipo -archs "$app/Contents/MacOS/$APP_NAME")" = arm64
           test "$(lipo -archs "$app/Contents/MacOS/BfClashCore")" = arm64
