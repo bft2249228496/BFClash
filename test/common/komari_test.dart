@@ -1,4 +1,3 @@
-import 'package:bfclash/common/vps_fallback.dart';
 import 'package:bfclash/common/komari.dart';
 import 'package:bfclash/common/proxy_provider_sort.dart';
 import 'package:bfclash/enum/enum.dart';
@@ -71,35 +70,5 @@ void main() {
     expect(orderedProviders(groups, ['A', 'P', 'B']).toList(), ['A', 'B', 'P']);
     expect(orderedProviders(groups, ['B', 'A', 'P']).toList(), ['B', 'A', 'P']);
     expect(orderedProviders([groups.first, groups.last], ['P']).first, 'P');
-  });
-
-  test('expands within each host, never reorders original members', () {
-    final auto = {
-      'name': 'auto',
-      'type': 'fallback',
-      'proxies': ['[A] 2', '[A] 1', '[B] 1'],
-    };
-    final cfg = {
-      'proxies': [
-        for (final n in ['[A] 1', '[A] 2', '[B] 1', '[C] 1', '[A] 3', '[B] 2'])
-          {'name': n},
-      ],
-      'proxy-groups': [
-        auto,
-        {...auto, 'name': 'A first'},
-        {...auto, 'name': 'B first'},
-        {...auto, 'type': 'select'},
-      ],
-    };
-    final result = expandFallback(cfg);
-    expect(result['proxy-groups'][0]['proxies'], [
-      '[A] 2',
-      '[A] 1',
-      '[A] 3',
-      '[B] 1',
-      '[B] 2',
-    ]);
-    expect(result['proxy-groups'][3]['proxies'], auto['proxies']);
-    expect(expandFallback(result), result);
   });
 }

@@ -1493,12 +1493,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnTip": MessageLookupByLibrary.simpleMessage(
       "Changes take effect after restarting the VPN",
     ),
-    "vpsExpand": MessageLookupByLibrary.simpleMessage(
-      "Expand VPS fallback protocols",
-    ),
-    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
-      "Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.",
-    ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage(
       "WebDAV configuration",
     ),

@@ -5,7 +5,6 @@ import 'komari.dart';
 class MonitorSettings {
   static const originKey = 'komari.publicOrigin';
   static const backupKey = 'bfMonitorV2';
-  static final _expand = RegExp(r'^expandFallback\.v1\.\d+$');
   final prefs = SharedPreferencesAsync();
   String key(String origin) => 'komari.v2.$origin';
   Future<String> address() async => await prefs.getString(originKey) ?? '';
@@ -43,13 +42,8 @@ class MonitorSettings {
 
   Future<Map<String, dynamic>> export() async {
     final origin = await address();
-    final flags = <String, bool>{};
-    for (final k in (await prefs.getKeys()).where(_expand.hasMatch)) {
-      flags[k] = await prefs.getBool(k) ?? false;
-    }
     return {
       'origin': origin,
-      'flags': flags,
       'settings': origin.isEmpty ? {} : await settings(origin),
     };
   }
@@ -83,23 +77,6 @@ class MonitorSettings {
       }
     } else if (replace && origin == '') {
       await prefs.remove(originKey);
-    }
-    final flags = raw['flags'];
-    if (flags is Map) {
-      final existing = (await prefs.getKeys()).where(_expand.hasMatch).toSet();
-      if (replace) {
-        for (final k in existing.where((k) => !flags.containsKey(k))) {
-          await prefs.remove(k);
-        }
-      }
-      for (final e in flags.entries) {
-        if (e.key is String &&
-            _expand.hasMatch(e.key) &&
-            e.value is bool &&
-            (replace || !existing.contains(e.key))) {
-          await prefs.setBool(e.key, e.value);
-        }
-      }
     }
   }
 }

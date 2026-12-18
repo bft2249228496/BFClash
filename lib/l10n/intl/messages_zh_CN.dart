@@ -1083,10 +1083,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "通过VpnService自动路由系统所有流量",
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage("重启VPN后改变生效"),
-    "vpsExpand": MessageLookupByLibrary.simpleMessage("补齐自建 VPS 自动组协议"),
-    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
-      "仅当前配置。按同名前缀补入各 VPS 的其他协议，保持原优先级。重新加载配置后生效。",
-    ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV配置"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("白名单模式"),
     "windowsPortableUpdateFailedBody": m31,

@@ -748,8 +748,6 @@
   "komariTotal": "累计 / 额度",
   "komariOffline": "离线",
   "komariForget": "清除面板及手动设置",
-  "vpsExpand": "补齐自建 VPS 自动组协议",
-  "vpsExpandHint": "仅当前配置。按同名前缀补入各 VPS 的其他协议，保持原优先级。重新加载配置后生效。",
   "kmReset": "流量重置",
   "kmUptime": "连续运行",
   "kmExpiry": "套餐到期",

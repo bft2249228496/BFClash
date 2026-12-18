@@ -1239,10 +1239,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "VpnServiceでシステムの全トラフィックを自動的にルーティングします",
     ),
     "vpnTip": MessageLookupByLibrary.simpleMessage("変更はVPNの再起動後に有効になります"),
-    "vpsExpand": MessageLookupByLibrary.simpleMessage("VPS 自動グループのプロトコルを追加"),
-    "vpsExpandHint": MessageLookupByLibrary.simpleMessage(
-      "現在の設定のみ。同じ接頭辞のプロトコルを VPS ごとに優先順を保って追加します。再読み込みで適用。",
-    ),
     "webDAVConfiguration": MessageLookupByLibrary.simpleMessage("WebDAV設定"),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("ホワイトリストモード"),
     "windowsPortableUpdateFailedBody": m31,

@@ -758,8 +758,6 @@
   "komariTotal": "Usage / quota",
   "komariOffline": "Offline",
   "komariForget": "Clear dashboard and overrides",
-  "vpsExpand": "Expand VPS fallback protocols",
-  "vpsExpandHint": "Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.",
   "kmReset": "Traffic reset",
   "kmUptime": "Uptime",
   "kmExpiry": "Expires",

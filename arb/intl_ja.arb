@@ -748,8 +748,6 @@
   "komariTotal": "累計 / 上限",
   "komariOffline": "オフライン",
   "komariForget": "パネルと設定を消去",
-  "vpsExpand": "VPS 自動グループのプロトコルを追加",
-  "vpsExpandHint": "現在の設定のみ。同じ接頭辞のプロトコルを VPS ごとに優先順を保って追加します。再読み込みで適用。",
   "kmReset": "通信量リセット",
   "kmUptime": "稼働時間",
   "kmExpiry": "有効期限",

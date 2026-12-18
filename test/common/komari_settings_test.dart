@@ -65,10 +65,12 @@ void main() {
       final data = jsonDecode(jsonEncode(await s.export()));
       expect(data.toString(), isNot(contains('uptime')));
       await s.prefs.clear();
+      expect(data, isNot(contains('flags')));
+      data['flags'] = {'expandFallback.v1.13': true};
       await s.restore(data, replace: true);
       expect(await s.address(), url);
       expect((await s.settings(url))['id'], {'rule': '2@00:00Z', 'label': 'X'});
-      expect(await s.prefs.getBool('expandFallback.v1.13'), true);
+      expect(await s.prefs.getBool('expandFallback.v1.13'), isNull);
       expect(await s.snapshot(url), isEmpty);
       await s.save(url, {
         'id': {'rule': '3@00:00Z'},

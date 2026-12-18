@@ -6305,26 +6305,6 @@ class AppLocalizations {
     );
   }
 
-  /// `Expand VPS fallback protocols`
-  String get vpsExpand {
-    return Intl.message(
-      'Expand VPS fallback protocols',
-      name: 'vpsExpand',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.`
-  String get vpsExpandHint {
-    return Intl.message(
-      'Current profile only. Append protocols with matching prefixes per VPS without changing priority. Reload to apply.',
-      name: 'vpsExpandHint',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Traffic reset`
   String get kmReset {
     return Intl.message('Traffic reset', name: 'kmReset', desc: '', args: []);
