@@ -26,6 +26,7 @@ class BackupAction extends _$BackupAction {
     final profileFileNames = res[0];
     final scriptFileNames = res[1];
     final configMap = ref.read(configProvider).toJson();
+    configMap[MonitorSettings.backupKey] = await MonitorSettings().export();
     configMap['version'] = await preferences.getVersion();
     return backupTask(configMap, [...profileFileNames, ...scriptFileNames]);
   }
@@ -68,6 +69,12 @@ class BackupAction extends _$BackupAction {
     );
     if (config == null) {
       return;
+    }
+    if (configMap?[MonitorSettings.backupKey] != null) {
+      await MonitorSettings().restore(
+        configMap![MonitorSettings.backupKey],
+        replace: isOverride,
+      );
     }
     ref.read(davSettingProvider.notifier).update((_) => config.davProps);
     ref.read(patchClashConfigProvider.notifier).value = config.patchClashConfig;

@@ -6250,10 +6250,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.`
+  /// `Public HTTPS dashboard. Full backups include the address and overrides. Refresh updates usage and status. Sync reloads plans and tags.`
   String get komariNotice {
     return Intl.message(
-      'Public dashboards only. The address is saved locally. Provider names are matched on device. Counters and quotas come from the monitor. Check your bill for reset dates.',
+      'Public HTTPS dashboard. Full backups include the address and overrides. Refresh updates usage and status. Sync reloads plans and tags.',
       name: 'komariNotice',
       desc: '',
       args: [],
@@ -6295,10 +6295,10 @@ class AppLocalizations {
     return Intl.message('Offline', name: 'komariOffline', desc: '', args: []);
   }
 
-  /// `Forget address`
+  /// `Clear dashboard and overrides`
   String get komariForget {
     return Intl.message(
-      'Forget address',
+      'Clear dashboard and overrides',
       name: 'komariForget',
       desc: '',
       args: [],
@@ -6323,6 +6323,111 @@ class AppLocalizations {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Sync details`
+  String get kmSync {
+    return Intl.message('Sync details', name: 'kmSync', desc: '', args: []);
+  }
+
+  /// `Traffic reset`
+  String get kmReset {
+    return Intl.message('Traffic reset', name: 'kmReset', desc: '', args: []);
+  }
+
+  /// `Uptime`
+  String get kmUptime {
+    return Intl.message('Uptime', name: 'kmUptime', desc: '', args: []);
+  }
+
+  /// `Expires`
+  String get kmExpiry {
+    return Intl.message('Expires', name: 'kmExpiry', desc: '', args: []);
+  }
+
+  /// `d`
+  String get kmDays {
+    return Intl.message('d', name: 'kmDays', desc: '', args: []);
+  }
+
+  /// `h`
+  String get kmHours {
+    return Intl.message('h', name: 'kmHours', desc: '', args: []);
+  }
+
+  /// `Long term`
+  String get kmLong {
+    return Intl.message('Long term', name: 'kmLong', desc: '', args: []);
+  }
+
+  /// `Expired`
+  String get kmExpired {
+    return Intl.message('Expired', name: 'kmExpired', desc: '', args: []);
+  }
+
+  /// `Manual`
+  String get kmManual {
+    return Intl.message('Manual', name: 'kmManual', desc: '', args: []);
+  }
+
+  /// `Use automatic`
+  String get kmAuto {
+    return Intl.message('Use automatic', name: 'kmAuto', desc: '', args: []);
+  }
+
+  /// `Tag`
+  String get kmTag {
+    return Intl.message('Tag', name: 'kmTag', desc: '', args: []);
+  }
+
+  /// `Estimated`
+  String get kmEstimate {
+    return Intl.message('Estimated', name: 'kmEstimate', desc: '', args: []);
+  }
+
+  /// `Day@time and offset, e.g. 12@17:18Z or 9@00:00+08:00. Short months use the last day.`
+  String get kmHint {
+    return Intl.message(
+      'Day@time and offset, e.g. 12@17:18Z or 9@00:00+08:00. Short months use the last day.',
+      name: 'kmHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Link provider`
+  String get kmLink {
+    return Intl.message('Link provider', name: 'kmLink', desc: '', args: []);
+  }
+
+  /// `Match by name`
+  String get kmSame {
+    return Intl.message('Match by name', name: 'kmSame', desc: '', args: []);
+  }
+
+  /// `Last sample`
+  String get kmSaved {
+    return Intl.message('Last sample', name: 'kmSaved', desc: '', args: []);
+  }
+
+  /// `Monthly reset rule`
+  String get kmRule {
+    return Intl.message(
+      'Monthly reset rule',
+      name: 'kmRule',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not set`
+  String get kmUnknown {
+    return Intl.message('Not set', name: 'kmUnknown', desc: '', args: []);
+  }
+
+  /// `Remaining`
+  String get kmLeft {
+    return Intl.message('Remaining', name: 'kmLeft', desc: '', args: []);
   }
 }
 

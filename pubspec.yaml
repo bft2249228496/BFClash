@@ -1,7 +1,7 @@
 name: bfclash
 description: A multi-platform proxy client based on ClashMeta, simple and easy to use, open-source and ad-free.
 publish_to: 'none'
-version: 1.0.28-beta.1+4311
+version: 1.0.28-beta.2+4312
 environment:
   sdk: '>=3.10.0 <4.0.0'
 
@@ -80,6 +80,7 @@ dependencies:
   setup:
     path: plugins/setup
 dev_dependencies:
+  shared_preferences_platform_interface: ^2.4.2
   liquid_engine: 0.2.2
   flutter_test:
     sdk: flutter
