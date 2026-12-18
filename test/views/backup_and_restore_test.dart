@@ -201,20 +201,38 @@ void main() {
       expect(dav?.fileName, 'custom.zip');
     });
 
+    testWidgets(
+      'cancel discards unsaved changes without deleting the binding',
+      (tester) async {
+        container.read(davSettingProvider.notifier).update((_) => _existing);
+        await pumpDialog(tester, const WebDAVFormDialog(dav: _existing));
+        await tester.enterText(
+          find.byType(TextFormField).first,
+          'https://other.example.org',
+        );
+        await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+        await tester.pumpAndSettle();
+        expect(container.read(davSettingProvider), _existing);
+      },
+    );
+
     testWidgets('offers delete only when editing an existing binding', (
       tester,
     ) async {
       await pumpDialog(tester, const WebDAVFormDialog());
-      expect(find.widgetWithText(TextButton, 'Delete'), findsNothing);
+      expect(find.byTooltip('Delete'), findsNothing);
 
       await pumpDialog(tester, const WebDAVFormDialog(dav: _existing));
-      expect(find.widgetWithText(TextButton, 'Delete'), findsOneWidget);
+      expect(find.byTooltip('Delete'), findsOneWidget);
     });
 
     testWidgets('delete clears the stored binding', (tester) async {
       container.read(davSettingProvider.notifier).update((_) => _existing);
       await pumpDialog(tester, const WebDAVFormDialog(dav: _existing));
 
+      await tester.tap(find.byTooltip('Delete'));
+      await tester.pumpAndSettle();
+      expect(container.read(davSettingProvider), _existing);
       await tester.tap(find.widgetWithText(TextButton, 'Delete'));
       await tester.pumpAndSettle();
 

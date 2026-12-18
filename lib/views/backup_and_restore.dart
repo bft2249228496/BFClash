@@ -454,7 +454,29 @@ class _WebDAVFormDialogState extends ConsumerState<WebDAVFormDialog> {
     Navigator.pop(context);
   }
 
-  void _delete() {
+  Future<void> _delete() async {
+    final l = context.appLocalizations;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.deleteTip(l.webDAVConfiguration)),
+        content: Text(widget.dav!.user),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(l.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(
+              foregroundColor: Theme.of(ctx).colorScheme.error,
+            ),
+            child: Text(l.delete),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
     ref.read(davSettingProvider.notifier).update((_) => null);
     Navigator.pop(context);
   }
@@ -473,9 +495,18 @@ class _WebDAVFormDialogState extends ConsumerState<WebDAVFormDialog> {
     final appLocalizations = context.appLocalizations;
     return CommonDialog(
       title: appLocalizations.webDAVConfiguration,
+      titleAction: widget.dav == null
+          ? null
+          : IconButton(
+              tooltip: appLocalizations.delete,
+              onPressed: _delete,
+              icon: const Icon(Icons.delete_outline),
+            ),
       actions: [
-        if (widget.dav != null)
-          TextButton(onPressed: _delete, child: Text(appLocalizations.delete)),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(appLocalizations.cancel),
+        ),
         TextButton(onPressed: _submit, child: Text(appLocalizations.save)),
       ],
       child: Form(

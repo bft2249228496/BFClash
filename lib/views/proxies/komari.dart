@@ -4,6 +4,8 @@ import 'package:bfclash/common/komari.dart';
 import 'package:bfclash/common/komari_settings.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'komari_usage_card.dart';
+
 class KomariPage extends StatefulWidget {
   const KomariPage({super.key, required this.providers});
   final List<String> providers;
@@ -19,6 +21,7 @@ class _KomariPageState extends State<KomariPage> {
   Map<String, dynamic> overrides = {};
   bool busy = true, failed = false, empty = false;
   Timer? clock;
+  bool editing = false;
 
   @override
   void initState() {
@@ -63,6 +66,7 @@ class _KomariPageState extends State<KomariPage> {
       final settings = await store.settings(uri.origin);
       if (!identical(fresh, rows)) await store.remember(uri.origin, fresh);
       if (!mounted) return;
+      editing = false;
       origin = uri.origin;
       address.text = origin;
       overrides = settings;
@@ -98,6 +102,7 @@ class _KomariPageState extends State<KomariPage> {
     try {
       await store.forget(origin);
       if (!mounted) return;
+      editing = false;
       address.clear();
       origin = '';
       rows = [];
@@ -233,130 +238,159 @@ class _KomariPageState extends State<KomariPage> {
         ],
       ),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            TextField(
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final scale = MediaQuery.textScalerOf(context).scale(14) / 14;
+            final padding = box.maxWidth < 600 ? 14.0 : 24.0;
+            final width = (box.maxWidth - 2 * padding).clamp(0.0, 1560.0);
+            final columns = ((width + 16) / (380 * scale.clamp(1.0, 2.0)))
+                .floor()
+                .clamp(1, 3);
+            final compact = width < 520 * scale;
+            final showField = editing || origin.isEmpty;
+            final refresh = FilledButton.icon(
+              onPressed: busy ? null : _read,
+              icon: const Icon(Icons.refresh_rounded, size: 20),
+              label: Text(l.refresh),
+            );
+            final field = TextField(
               controller: address,
               enabled: !busy,
               autocorrect: false,
               enableSuggestions: false,
               keyboardType: TextInputType.url,
               onSubmitted: (_) => _read(),
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 labelText: 'Komari HTTPS',
                 hintText: 'https://monitor.example.com',
+                prefixIcon: const Icon(Icons.link_rounded),
+                suffixIcon: origin.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: l.cancel,
+                        onPressed: busy
+                            ? null
+                            : () => setState(() {
+                                address.text = origin;
+                                editing = failed = empty = false;
+                              }),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(l.komariNotice, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton.icon(
-                onPressed: busy ? null : _read,
-                icon: const Icon(Icons.refresh),
-                label: Text(l.refresh),
-              ),
-            ),
-            if (busy) const LinearProgressIndicator(),
-            if (failed)
-              Text(
-                l.komariError,
-                style: TextStyle(color: theme.colorScheme.error),
-              ),
-            if (empty) Text(l.komariEmpty),
-            if (sorted.isNotEmpty)
-              Text(origin, style: theme.textTheme.labelMedium),
-            for (final r in sorted) _tile(r, links[r.id]),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _tile(KomariUsage r, String? label) {
-    final l = context.appLocalizations;
-    final theme = Theme.of(context);
-    final now = DateTime.now();
-    final rule = r.rule(overrides[r.id]?['rule']);
-    final expiry = r.expiry?.toLocal();
-    final next = rule?.$1.next(now).toLocal();
-    final ratio = r.used / r.limit;
-
-    String gib(int n) => (n / 1073741824).toStringAsFixed(2);
-    String duration(Duration d) =>
-        '${d.inDays}${l.kmDays} ${d.inHours % 24}${l.kmHours}';
-    String stamp(DateTime d) => d.toString().substring(0, 16);
-    final source = switch (rule?.$2) {
-      'manual' => l.kmManual,
-      'tag' => l.kmTag,
-      _ => l.kmEstimate,
-    };
-    final end = r.longTerm
-        ? l.kmLong
-        : expiry == null || expiry.year < 2000
-        ? l.kmUnknown
-        : !expiry.isAfter(now)
-        ? l.kmExpired
-        : '${duration(expiry.difference(now))} · ${stamp(expiry).substring(0, 10)}';
-    return Card(
-      key: ValueKey(r.id),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                if (label != null)
-                  const Padding(
-                    padding: EdgeInsets.only(right: 5),
-                    child: Icon(Icons.link, size: 18),
-                  ),
-                Expanded(
-                  child: Text(r.name, style: theme.textTheme.titleMedium),
+            );
+            final now = DateTime.now();
+            return Align(
+              alignment: Alignment.topCenter,
+              child: SizedBox(
+                width: width + 2 * padding,
+                child: ListView(
+                  padding: EdgeInsets.fromLTRB(padding, 8, padding, 24),
+                  children: [
+                    if (showField && compact) field,
+                    Row(
+                      children: [
+                        if (!showField)
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.dns_outlined,
+                                  color: theme.colorScheme.primary,
+                                  size: 21,
+                                ),
+                                const SizedBox(width: 10),
+                                Flexible(
+                                  fit: compact ? FlexFit.tight : FlexFit.loose,
+                                  child: Tooltip(
+                                    message: origin,
+                                    child: Text(
+                                      origin,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.titleSmall,
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  tooltip: l.edit,
+                                  onPressed: busy
+                                      ? null
+                                      : () => setState(() => editing = true),
+                                  icon: const Icon(
+                                    Icons.edit_outlined,
+                                    size: 19,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        else if (!compact)
+                          Expanded(child: field)
+                        else
+                          const Spacer(),
+                        const SizedBox(width: 12),
+                        if (!showField && compact)
+                          IconButton.filled(
+                            onPressed: busy ? null : _read,
+                            tooltip: l.refresh,
+                            icon: const Icon(Icons.refresh_rounded),
+                          )
+                        else
+                          refresh,
+                      ],
+                    ),
+                    if (showField) ...[
+                      const SizedBox(height: 8),
+                      Text(l.komariNotice, style: theme.textTheme.bodySmall),
+                      if (origin.isNotEmpty && sorted.isNotEmpty)
+                        Text(origin, style: theme.textTheme.labelMedium),
+                    ],
+                    const SizedBox(height: 12),
+                    if (busy) const LinearProgressIndicator(),
+                    if (failed || empty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(
+                          failed ? l.komariError : l.komariEmpty,
+                          style: TextStyle(
+                            color: failed ? theme.colorScheme.error : null,
+                          ),
+                        ),
+                      ),
+                    for (var start = 0; start < sorted.length; start += columns)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 14),
+                        child: IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              for (var i = start; i < start + columns; i++) ...[
+                                if (i > start) const SizedBox(width: 16),
+                                Expanded(
+                                  child: i >= sorted.length
+                                      ? const SizedBox.shrink()
+                                      : KomariUsageCard(
+                                          key: ValueKey(sorted[i].id),
+                                          row: sorted[i],
+                                          label: links[sorted[i].id],
+                                          manualRule:
+                                              overrides[sorted[i].id]?['rule'],
+                                          now: now,
+                                          onEdit: busy
+                                              ? null
+                                              : () => _edit(sorted[i]),
+                                        ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-                Text('${(ratio * 100).toStringAsFixed(1)}%'),
-                IconButton(
-                  onPressed: busy ? null : () => _edit(r),
-                  tooltip: l.edit,
-                  icon: const Icon(Icons.edit_outlined, size: 20),
-                ),
-              ],
-            ),
-            if (label != null && label != r.name) Text(label),
-            LinearProgressIndicator(
-              value: ratio.clamp(0, 1),
-              color: ratio >= .9 ? theme.colorScheme.error : null,
-            ),
-            const SizedBox(height: 8),
-            Text('${gib(r.used)} / ${gib(r.limit)} GiB'),
-            Text(
-              '${l.kmLeft}  ${gib((r.limit - r.used).clamp(0, r.limit))} GiB',
-              style: theme.textTheme.bodySmall,
-            ),
-            const Divider(),
-            Text(
-              '${l.kmReset}  ${next == null ? l.kmUnknown : duration(next.difference(now))}',
-              style: theme.textTheme.titleSmall,
-            ),
-            if (next != null)
-              Text(
-                '${stamp(next)} · $source',
-                style: theme.textTheme.bodySmall,
               ),
-            const SizedBox(height: 6),
-            Text(
-              '${l.kmUptime}  ${r.uptime == null ? l.kmUnknown : duration(Duration(seconds: r.uptime!))}',
-            ),
-            Text('${l.kmExpiry}  $end'),
-            const SizedBox(height: 6),
-            Text(
-              '${r.online ? '' : '${l.komariOffline} · '}${l.kmSaved}  ${stamp(r.time)}',
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
+            );
+          },
         ),
       ),
     );
