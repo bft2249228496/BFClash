@@ -45,7 +45,7 @@ class _KomariPageState extends State<KomariPage> {
     }
   }
 
-  Future<void> _read({bool full = false}) async {
+  Future<void> _read() async {
     if (busy) return;
     FocusScope.of(context).unfocus();
     setState(() {
@@ -56,14 +56,12 @@ class _KomariPageState extends State<KomariPage> {
     try {
       final uri = komariOrigin(address.text);
       final same = uri.origin == origin;
-      final fresh = await readKomari(uri, cached: full || !same ? [] : rows);
+      final fresh = await readKomari(uri, cached: same ? rows : const []);
       if (!mounted) return;
-      if (fresh.isEmpty) {
-        empty = true;
-        return;
-      }
+      empty = fresh.isEmpty;
+      if (empty && !same) return;
       final settings = await store.settings(uri.origin);
-      await store.remember(uri.origin, fresh);
+      if (!identical(fresh, rows)) await store.remember(uri.origin, fresh);
       if (!mounted) return;
       origin = uri.origin;
       address.text = origin;
@@ -125,7 +123,10 @@ class _KomariPageState extends State<KomariPage> {
         void finish(bool automatic) {
           if (!automatic && form.currentState?.validate() != true) return;
           Navigator.pop(ctx, <String, String>{
-            if (!automatic && value.trim().isNotEmpty) 'rule': value.trim(),
+            if (!automatic &&
+                value.trim().isNotEmpty &&
+                (value != initial || overrides[row.id]?['rule'] != null))
+              'rule': value.trim(),
             if (label != null) 'label': label!,
           });
         }
@@ -204,21 +205,17 @@ class _KomariPageState extends State<KomariPage> {
     super.dispose();
   }
 
-  String? _linked(KomariUsage r) {
-    final manual = overrides[r.id]?['label'] as String?;
-    if (manual != null) return manual;
-    return widget.providers.contains(r.name) &&
-            rows.where((a) => a.name == r.name).length == 1
-        ? r.name
-        : null;
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = context.appLocalizations;
     final theme = Theme.of(context);
+    final links = komariLinks(
+      {for (final row in rows) row.id: row.name},
+      widget.providers,
+      overrides,
+    );
     int rank(KomariUsage r) {
-      final pos = widget.providers.indexOf(_linked(r) ?? '');
+      final pos = widget.providers.indexOf(links[r.id] ?? '');
       return pos < 0 ? widget.providers.length : pos;
     }
 
@@ -245,7 +242,7 @@ class _KomariPageState extends State<KomariPage> {
               autocorrect: false,
               enableSuggestions: false,
               keyboardType: TextInputType.url,
-              onSubmitted: (_) => _read(full: true),
+              onSubmitted: (_) => _read(),
               decoration: const InputDecoration(
                 labelText: 'Komari HTTPS',
                 hintText: 'https://monitor.example.com',
@@ -254,21 +251,13 @@ class _KomariPageState extends State<KomariPage> {
             const SizedBox(height: 8),
             Text(l.komariNotice, style: theme.textTheme.bodySmall),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              alignment: WrapAlignment.end,
-              children: [
-                TextButton.icon(
-                  onPressed: busy ? null : () => _read(full: true),
-                  icon: const Icon(Icons.sync),
-                  label: Text(l.kmSync),
-                ),
-                FilledButton.icon(
-                  onPressed: busy ? null : () => _read(),
-                  icon: const Icon(Icons.refresh),
-                  label: Text(l.refresh),
-                ),
-              ],
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton.icon(
+                onPressed: busy ? null : _read,
+                icon: const Icon(Icons.refresh),
+                label: Text(l.refresh),
+              ),
             ),
             if (busy) const LinearProgressIndicator(),
             if (failed)
@@ -279,14 +268,14 @@ class _KomariPageState extends State<KomariPage> {
             if (empty) Text(l.komariEmpty),
             if (sorted.isNotEmpty)
               Text(origin, style: theme.textTheme.labelMedium),
-            for (final r in sorted) _tile(r),
+            for (final r in sorted) _tile(r, links[r.id]),
           ],
         ),
       ),
     );
   }
 
-  Widget _tile(KomariUsage r) {
+  Widget _tile(KomariUsage r, String? label) {
     final l = context.appLocalizations;
     final theme = Theme.of(context);
     final now = DateTime.now();
@@ -294,7 +283,7 @@ class _KomariPageState extends State<KomariPage> {
     final expiry = r.expiry?.toLocal();
     final next = rule?.$1.next(now).toLocal();
     final ratio = r.used / r.limit;
-    final label = _linked(r);
+
     String gib(int n) => (n / 1073741824).toStringAsFixed(2);
     String duration(Duration d) =>
         '${d.inDays}${l.kmDays} ${d.inHours % 24}${l.kmHours}';

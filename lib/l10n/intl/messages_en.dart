@@ -688,9 +688,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "kmManual": MessageLookupByLibrary.simpleMessage("Manual"),
     "kmReset": MessageLookupByLibrary.simpleMessage("Traffic reset"),
     "kmRule": MessageLookupByLibrary.simpleMessage("Monthly reset rule"),
-    "kmSame": MessageLookupByLibrary.simpleMessage("Match by name"),
+    "kmSame": MessageLookupByLibrary.simpleMessage(
+      "Auto-match (exact name first)",
+    ),
     "kmSaved": MessageLookupByLibrary.simpleMessage("Last sample"),
-    "kmSync": MessageLookupByLibrary.simpleMessage("Sync details"),
     "kmTag": MessageLookupByLibrary.simpleMessage("Tag"),
     "kmUnknown": MessageLookupByLibrary.simpleMessage("Not set"),
     "kmUptime": MessageLookupByLibrary.simpleMessage("Uptime"),
@@ -704,7 +705,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Clear dashboard and overrides",
     ),
     "komariNotice": MessageLookupByLibrary.simpleMessage(
-      "Public HTTPS dashboard. Full backups include the address and overrides. Refresh updates usage and status. Sync reloads plans and tags.",
+      "Public HTTPS dashboard. Refresh checks all data and keeps manual settings. Full backups include the address and manual settings.",
     ),
     "komariOffline": MessageLookupByLibrary.simpleMessage("Offline"),
     "komariTotal": MessageLookupByLibrary.simpleMessage("Usage / quota"),

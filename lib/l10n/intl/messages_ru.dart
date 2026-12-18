@@ -698,9 +698,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "kmManual": MessageLookupByLibrary.simpleMessage("Вручную"),
     "kmReset": MessageLookupByLibrary.simpleMessage("Сброс трафика"),
     "kmRule": MessageLookupByLibrary.simpleMessage("Ежемесячный сброс"),
-    "kmSame": MessageLookupByLibrary.simpleMessage("По имени"),
+    "kmSame": MessageLookupByLibrary.simpleMessage(
+      "Автоподбор (сначала точное имя)",
+    ),
     "kmSaved": MessageLookupByLibrary.simpleMessage("Последние данные"),
-    "kmSync": MessageLookupByLibrary.simpleMessage("Синхронизация"),
     "kmTag": MessageLookupByLibrary.simpleMessage("Метка"),
     "kmUnknown": MessageLookupByLibrary.simpleMessage("Не задано"),
     "kmUptime": MessageLookupByLibrary.simpleMessage("Время работы"),
@@ -714,7 +715,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Очистить панель и настройки",
     ),
     "komariNotice": MessageLookupByLibrary.simpleMessage(
-      "Публичная HTTPS-панель. Адрес и настройки входят в полную копию. Обновление запрашивает расход и статус, синхронизация также тарифы и метки.",
+      "Открытая панель HTTPS. Обновляются все данные, ручные настройки сохраняются. Полная копия включает адрес и ручные настройки.",
     ),
     "komariOffline": MessageLookupByLibrary.simpleMessage("Не в сети"),
     "komariTotal": MessageLookupByLibrary.simpleMessage("Расход / лимит"),

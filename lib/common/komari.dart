@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show mapEquals, listEquals;
+
 Uri komariOrigin(String input) {
   final uri = Uri.parse(input.trim());
   if (uri.scheme != 'https' ||
@@ -127,9 +129,15 @@ class KomariUsage {
     DateTime.tryParse(n['expired_at'].toString()),
   );
 
-  static List<KomariUsage> parse(Object? nodes, Object? reports) {
+  static List<KomariUsage> parse(
+    Object? nodes,
+    Object? reports, {
+    List<KomariUsage> cached = const [],
+  }) {
     if (nodes is! List || reports is! Map) throw const FormatException();
+    final old = {for (final row in cached) row.id: row};
     final result = <KomariUsage>[];
+    var samples = 0;
     for (final n in nodes.whereType<Map>()) {
       final name = n['name'];
       final limit = n['traffic_limit'];
@@ -143,7 +151,26 @@ class KomariUsage {
           n['hidden'] == true) {
         continue;
       }
+      final prior = old.remove(id);
       final r = reports[id];
+      if (r == null && prior != null && prior.type == n['traffic_limit_type']) {
+        final offline = KomariUsage(
+          name.trim(),
+          prior.used,
+          limit,
+          false,
+          prior.time,
+          id,
+          n['tags']?.toString() ?? '',
+          prior.type,
+          prior.uptime,
+          DateTime.tryParse(n['expired_at'].toString()),
+        );
+        result.add(
+          mapEquals(prior.snapshot, offline.snapshot) ? prior : offline,
+        );
+        continue;
+      }
       if (r is! Map) continue;
       final up = r['net_total_up'];
       final down = r['net_total_down'];
@@ -160,23 +187,30 @@ class KomariUsage {
         _ => null,
       };
       if (used != null) {
+        samples++;
+        final update = KomariUsage(
+          name.trim(),
+          used,
+          limit,
+          r['online'] == true,
+          time.toLocal(),
+          id,
+          n['tags']?.toString() ?? '',
+          n['traffic_limit_type'],
+          r['uptime'] is int && r['uptime'] >= 0 ? r['uptime'] : null,
+          DateTime.tryParse(n['expired_at'].toString()),
+        );
         result.add(
-          KomariUsage(
-            name.trim(),
-            used,
-            limit,
-            r['online'] == true,
-            time.toLocal(),
-            id,
-            n['tags']?.toString() ?? '',
-            n['traffic_limit_type'],
-            r['uptime'] is int && r['uptime'] >= 0 ? r['uptime'] : null,
-            DateTime.tryParse(n['expired_at'].toString()),
-          ),
+          prior != null && mapEquals(prior.snapshot, update.snapshot)
+              ? prior
+              : update,
         );
       }
     }
-    return result;
+    if (samples == 0 &&
+        (result.isNotEmpty || (cached.isNotEmpty && nodes.isNotEmpty)))
+      throw const FormatException();
+    return listEquals(result, cached) ? cached : result;
   }
 }
 
@@ -216,20 +250,70 @@ Future<List<KomariUsage>> readKomari(
 
   try {
     final data = await Future.wait([
-      cached.isEmpty
-          ? request('/api/nodes')
-          : Future<Object?>.value(cached.map((e) => e.node).toList()),
+      request('/api/nodes'),
       request('/api/rpc2', rpc: true),
     ]).timeout(const Duration(seconds: 15));
-    final fresh = KomariUsage.parse(data.first, data.last);
-    if (cached.isEmpty) return fresh;
-    if (fresh.isEmpty) throw const FormatException();
-    final map = {for (final r in fresh) r.id: r};
-    return [
-      for (final r in cached)
-        map[r.id] ?? KomariUsage.fromSnapshot({...r.snapshot, 'online': false}),
-    ];
+    return KomariUsage.parse(data.first, data.last, cached: cached);
   } finally {
     client.close(force: true);
   }
+}
+
+Map<String, String> komariLinks(
+  Map<String, String> names,
+  List<String> providers,
+  Map<String, dynamic> settings,
+) {
+  final links = <String, String>{};
+  final available = providers.toSet();
+  for (final id in names.keys) {
+    final label = settings[id]?['label'];
+    if (label is String && label.isNotEmpty) {
+      links[id] = label;
+      available.remove(label);
+    }
+  }
+  void match(bool Function(String, String) accepts) {
+    final choices = <String, List<String>>{};
+    final counts = <String, int>{};
+    for (final entry in names.entries) {
+      if (links.containsKey(entry.key)) continue;
+      final options = available.where((p) => accepts(entry.value, p)).toList();
+      choices[entry.key] = options;
+      for (final p in options) {
+        counts[p] = (counts[p] ?? 0) + 1;
+      }
+    }
+    for (final e in choices.entries) {
+      if (e.value.length == 1 && counts[e.value.single] == 1) {
+        links[e.key] = e.value.single;
+        available.remove(e.value.single);
+      }
+    }
+  }
+
+  match((a, b) => a == b);
+  final words = RegExp(r'[a-z]+|[0-9]+|[^\x00-\x7F]+', unicode: true);
+  String key(String name) => words
+      .allMatches(
+        name.toLowerCase().replaceAll(
+          RegExp(r'[^\p{L}\p{N}]+', unicode: true),
+          ' ',
+        ),
+      )
+      .map((m) => m[0])
+      .join(' ');
+  final keys = {
+    for (final name in {...names.values, ...available}) name: key(name),
+  };
+  match((a, b) => keys[a]!.isNotEmpty && keys[a] == keys[b]);
+  match((a, b) {
+    final x = keys[a]!, y = keys[b]!;
+    final short = x.length < y.length ? x : y;
+    final long = x.length < y.length ? y : x;
+    return short.length >= 2 &&
+        RegExp(r'^[a-z]{2,}').hasMatch(short) &&
+        long.startsWith('$short ');
+  });
+  return links;
 }

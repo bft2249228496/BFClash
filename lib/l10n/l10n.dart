@@ -6250,10 +6250,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Public HTTPS dashboard. Full backups include the address and overrides. Refresh updates usage and status. Sync reloads plans and tags.`
+  /// `Public HTTPS dashboard. Refresh checks all data and keeps manual settings. Full backups include the address and manual settings.`
   String get komariNotice {
     return Intl.message(
-      'Public HTTPS dashboard. Full backups include the address and overrides. Refresh updates usage and status. Sync reloads plans and tags.',
+      'Public HTTPS dashboard. Refresh checks all data and keeps manual settings. Full backups include the address and manual settings.',
       name: 'komariNotice',
       desc: '',
       args: [],
@@ -6323,11 +6323,6 @@ class AppLocalizations {
       desc: '',
       args: [],
     );
-  }
-
-  /// `Sync details`
-  String get kmSync {
-    return Intl.message('Sync details', name: 'kmSync', desc: '', args: []);
   }
 
   /// `Traffic reset`
@@ -6400,9 +6395,14 @@ class AppLocalizations {
     return Intl.message('Link provider', name: 'kmLink', desc: '', args: []);
   }
 
-  /// `Match by name`
+  /// `Auto-match (exact name first)`
   String get kmSame {
-    return Intl.message('Match by name', name: 'kmSame', desc: '', args: []);
+    return Intl.message(
+      'Auto-match (exact name first)',
+      name: 'kmSame',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Last sample`
