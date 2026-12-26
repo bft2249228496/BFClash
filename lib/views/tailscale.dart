@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/core/core.dart';
@@ -503,6 +505,112 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
     }
   }
 
+  Future<void> _saveRoutes(bool accept, String exit, bool lan) async {
+    if (_busy || _adbSession.isActive || _adbSession.closeUnconfirmed) return;
+    final setup = ref.read(setupActionProvider.notifier);
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      final file = File('${await appPath.configFilePath}.tailnet-routes');
+      final old = await file.exists() ? await file.readAsString() : '{}';
+      Future<void> save(String value) async {
+        final temp = File('${file.path}.tmp');
+        await temp.writeAsString(value, flush: true);
+        await temp.rename(file.path);
+      }
+
+      await save(
+        jsonEncode({
+          'accept-routes': accept,
+          'exit-node': exit,
+          'exit-node-allow-lan-access': exit.isNotEmpty && lan,
+        }),
+      );
+      try {
+        if (!await setup.applyProfile(force: true)) throw StateError('routes');
+      } catch (_) {
+        await save(old);
+        if (!await setup.applyProfile(force: true)) {
+          if (mounted) {
+            setState(
+              () => _error = context.appLocalizations.tailnetRestoreFailed,
+            );
+          }
+          return;
+        }
+        rethrow;
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _error = context.appLocalizations.tailnetApplyFailed);
+      }
+      return;
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    if (mounted) await _refresh();
+  }
+
+  List<Widget> _routeOptions(List<Map> peers) {
+    final labels = context.appLocalizations;
+    final accept = _status?['acceptRoutes'] == true;
+    final exit = _status?['exitNode'] as String? ?? '';
+    final lan = _status?['exitNodeAllowLanAccess'] == true;
+    final locked =
+        _busy || _adbSession.isActive || _adbSession.closeUnconfirmed;
+    final options = <String, String>{
+      '': labels.none,
+      for (final peer in peers)
+        if (peer['canExit'] == true &&
+            peer['online'] == true &&
+            peer['expired'] != true &&
+            peer['id'] is String &&
+            (peer['id'] as String).isNotEmpty)
+          'id:${peer['id']}': _deviceName(peer),
+    };
+    if (options.length > 1 || exit == 'auto:any') {
+      options['auto:any'] = labels.auto;
+    }
+    options.putIfAbsent(exit, () => exit);
+    return [
+      SwitchListTile(
+        title: Text(labels.tailnetSubnets),
+        value: accept,
+        onChanged: locked ? null : (v) => _saveRoutes(v, exit, lan),
+      ),
+      ListTile(
+        title: Text(labels.tailnetExit),
+        subtitle: DropdownButton<String>(
+          isExpanded: true,
+          value: exit,
+          items: [
+            for (final item in options.entries)
+              DropdownMenuItem(
+                value: item.key,
+                child: Text(item.value, overflow: TextOverflow.ellipsis),
+              ),
+          ],
+          onChanged: locked || options.length == 1
+              ? null
+              : (v) {
+                  if (v != null && v != exit) _saveRoutes(accept, v, lan);
+                },
+        ),
+      ),
+      if (exit.isNotEmpty) ...[
+        if (!peers.any((p) => p['exitNode'] == true))
+          ListTile(subtitle: Text(labels.tailnetExitDown)),
+        SwitchListTile(
+          title: Text(labels.tailnetLocal),
+          value: lan,
+          onChanged: locked ? null : (v) => _saveRoutes(accept, exit, v),
+        ),
+      ],
+    ];
+  }
+
   String _deviceName(Map peer) {
     final dnsName = peer['dnsName'] as String? ?? '';
     final machineName = dnsName.split('.').first;
@@ -545,6 +653,11 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
           ),
           if (enabled)
             for (final warning in health) ListTile(subtitle: Text(warning)),
+          if (enabled &&
+              bfcoreAndroid &&
+              _isAndroid &&
+              _status?.containsKey('acceptRoutes') == true)
+            ..._routeOptions(peers),
           if (_busy) const LinearProgressIndicator(),
           if (_error != null)
             Padding(padding: const EdgeInsets.all(12), child: Text(_error!)),

@@ -1441,6 +1441,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetEnableDesc": MessageLookupByLibrary.simpleMessage(
       "Адреса и домены Tailscale будут направляться через эту сеть; профиль будет перезагружен. Вход сохраняется при отключении.",
     ),
+    "tailnetExit": MessageLookupByLibrary.simpleMessage("Выходной узел"),
+    "tailnetExitDown": MessageLookupByLibrary.simpleMessage(
+      "Выходной узел недоступен. Доступ в интернет заблокирован. Выберите другой узел или «Нет».",
+    ),
+    "tailnetLocal": MessageLookupByLibrary.simpleMessage(
+      "Разрешить доступ к локальной сети",
+    ),
     "tailnetLogin": MessageLookupByLibrary.simpleMessage("Войти"),
     "tailnetLogout": MessageLookupByLibrary.simpleMessage("Выйти"),
     "tailnetLogoutConfirm": MessageLookupByLibrary.simpleMessage(
@@ -1478,6 +1485,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetStatusRunning": MessageLookupByLibrary.simpleMessage("Подключено"),
     "tailnetStatusStarting": MessageLookupByLibrary.simpleMessage(
       "Подключение",
+    ),
+    "tailnetSubnets": MessageLookupByLibrary.simpleMessage(
+      "Принимать маршруты подсетей",
     ),
     "tailnetTitle": MessageLookupByLibrary.simpleMessage("Tailscale"),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage(

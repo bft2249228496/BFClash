@@ -19,6 +19,7 @@ void main() {
         ],
         'dns': {
           'enable': true,
+          'fake-ip-range6': '',
           'nameserver-policy': {
             '+.example.test': ['1.1.1.1'],
           },
@@ -47,6 +48,25 @@ void main() {
               )
               as YamlMap;
       final proxies = enabled['proxies'] as YamlList;
+      if (bfcoreAndroid) {
+        expect(proxies.length, 2);
+        expect(proxies.last['name'], bfclashTailscaleOutboundName);
+        expect(enabled['dns'].containsKey('fake-ip-range6'), isFalse);
+        expect(source['dns']['fake-ip-range6'], '');
+        final policy = enabled['dns']['nameserver-policy'] as YamlMap;
+        expect(policy['+.ts.net'], ['rcode://refused']);
+        expect(policy['+.example.test'], ['1.1.1.1']);
+        expect(
+          enabled['rules'],
+          containsAllInOrder([
+            'DOMAIN-SUFFIX,ts.net,$bfclashTailscaleOutboundName',
+            'IP-CIDR,100.64.0.0/10,$bfclashTailscaleOutboundName,no-resolve',
+            'IP-CIDR6,fd7a:115c:a1e0::/48,$bfclashTailscaleOutboundName,no-resolve',
+          ]),
+        );
+        expect((source['dns']['nameserver-policy'] as Map).length, 1);
+        return;
+      }
       expect(proxies.length, 2);
       expect(proxies.last['name'], bfclashTailscaleOutboundName);
       expect(proxies.last['type'], 'tailscale');
@@ -64,7 +84,7 @@ void main() {
   test(
     'Tailscale profile injection rejects an existing reserved name',
     () async {
-      final state = const MakeRealProfileState(
+      const state = MakeRealProfileState(
         profilesPath: '/profiles',
         profileId: 7,
         rawConfig: {
@@ -72,12 +92,12 @@ void main() {
             {'name': bfclashTailscaleOutboundName, 'type': 'direct'},
           ],
         },
-        realPatchConfig: const PatchClashConfig(),
+        realPatchConfig: PatchClashConfig(),
         overrideDns: false,
         appendSystemDns: false,
-        proxyGroups: const [],
-        rules: const [],
-        addedRules: const [],
+        proxyGroups: [],
+        rules: [],
+        addedRules: [],
         defaultUA: 'BfClash-Test',
         tailscaleEnabled: true,
       );

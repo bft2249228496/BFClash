@@ -3,12 +3,15 @@ import 'dart:async';
 import 'package:bfclash/core/controller.dart';
 import 'package:bfclash/core/desktop/model.dart';
 import 'package:bfclash/core/interface.dart';
+import 'package:bfclash/core/lib.dart';
 import 'package:bfclash/enum/enum.dart';
 import 'package:bfclash/models/models.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 
 class MockCoreHandlerInterface extends Mock implements CoreHandlerInterface {}
+
+class MockCoreLib extends Mock implements CoreLib {}
 
 void main() {
   late MockCoreHandlerInterface mock;
@@ -125,6 +128,32 @@ void main() {
       final result = await controller.updateConfig(params);
       expect(result, 'ok');
     });
+
+    for (final message in ['', 'engine failed to start']) {
+      test(
+        'Android waits for config before VPN (result: "$message")',
+        () async {
+          const params = SetupParams(selectedMap: {}, testUrl: 'http://x.com');
+          final android = MockCoreLib();
+          final ready = Completer<String>();
+          when(
+            () => android.setupConfig(params),
+          ).thenAnswer((_) => ready.future);
+          var starts = 0;
+          final setup = CoreController.scoped(android).setupConfig(
+            params: params,
+            preloadInvoke: () async {
+              starts++;
+            },
+          );
+          await Future<void>.delayed(Duration.zero);
+          expect(starts, 0);
+          ready.complete(message);
+          expect(await setup, message);
+          expect(starts, message.isEmpty ? 1 : 0);
+        },
+      );
+    }
 
     test('setupConfig waits for asynchronous preload', () async {
       const params = SetupParams(selectedMap: {}, testUrl: 'http://x.com');

@@ -145,7 +145,7 @@ class SetupAction extends _$SetupAction {
   }
 
   Future<bool> _start(_RunRequest request) async {
-    if (request.initialize) {
+    if (request.initialize || system.isAndroid) {
       var applied = false;
       try {
         applied = await applyProfile(
@@ -530,6 +530,12 @@ class SetupAction extends _$SetupAction {
       () async {
         try {
           final configFilePath = await appPath.configFilePath;
+          if (bfcoreAndroid) {
+            final enabled = ref.read(appSettingProvider).tailscaleEnabled;
+            await File(
+              '$configFilePath.tailnet',
+            ).safeWriteAsString(enabled ? '1' : '0');
+          }
           await File(configFilePath).safeWriteAsString(yamlString);
           final profileId = profile?.id;
           if (profileId != null) {

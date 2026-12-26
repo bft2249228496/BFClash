@@ -1393,6 +1393,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetEnableDesc": MessageLookupByLibrary.simpleMessage(
       "Routes Tailscale addresses and domains through this network; reloads the profile. Sign-in is retained when disabled.",
     ),
+    "tailnetExit": MessageLookupByLibrary.simpleMessage("Exit node"),
+    "tailnetExitDown": MessageLookupByLibrary.simpleMessage(
+      "The exit node is unavailable. Internet traffic is blocked until you select another node or None.",
+    ),
+    "tailnetLocal": MessageLookupByLibrary.simpleMessage(
+      "Allow access to the local network",
+    ),
     "tailnetLogin": MessageLookupByLibrary.simpleMessage("Sign in"),
     "tailnetLogout": MessageLookupByLibrary.simpleMessage("Sign out"),
     "tailnetLogoutConfirm": MessageLookupByLibrary.simpleMessage(
@@ -1423,6 +1430,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetStatusOther": MessageLookupByLibrary.simpleMessage("Not connected"),
     "tailnetStatusRunning": MessageLookupByLibrary.simpleMessage("Connected"),
     "tailnetStatusStarting": MessageLookupByLibrary.simpleMessage("Connecting"),
+    "tailnetSubnets": MessageLookupByLibrary.simpleMessage(
+      "Accept subnet routes",
+    ),
     "tailnetTitle": MessageLookupByLibrary.simpleMessage("Tailscale"),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("Tap to authorize"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrent"),

@@ -26,7 +26,7 @@ internal class ServiceModules(
         val nextScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val nextModules = listOf(
             NotificationModule(service, nextScope),
-            NetworkObserveModule(service, recoverTunnel),
+            NetworkObserveModule(service),
             SuspendModule(service, nextScope),
         ) + listOfNotNull(recoverTunnel?.let { TunnelHealthModule(service, nextScope, it) })
         val startedModules = mutableListOf<ServiceModule>()

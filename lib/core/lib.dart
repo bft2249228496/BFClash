@@ -113,8 +113,8 @@ class CoreLib extends CoreHandlerInterface {
   @override
   Future<bool> startListener() async {
     final listenerStarted = await super.startListener();
-    final serviceStarted = await _service?.start() ?? false;
-    return listenerStarted && serviceStarted;
+    if (!listenerStarted) return false;
+    return await _service?.start() ?? false;
   }
 
   @override

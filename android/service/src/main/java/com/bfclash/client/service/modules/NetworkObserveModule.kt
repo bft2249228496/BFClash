@@ -29,7 +29,6 @@ private data class NetworkInfo(
 
 internal class NetworkObserveModule(
     private val service: Service,
-    private val recoverTunnel: (() -> Unit)? = null,
 ) : ServiceModule {
 
     private val networkInfos = ConcurrentHashMap<Network, NetworkInfo>()
@@ -42,10 +41,6 @@ internal class NetworkObserveModule(
     private var upstreamChanges = UpstreamChangePolicy()
     @Volatile
     private var started = false
-    private val recover = Runnable {
-        if (started) recoverTunnel?.invoke()
-    }
-
     private val request = NetworkRequest.Builder().apply {
         addCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
         addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
@@ -131,19 +126,20 @@ internal class NetworkObserveModule(
             .filter { it.value.linkIdentity != null }
             .minByOrNull(::networkPriority)
         val identity = selected?.value?.linkIdentity
-        if (identity != upstreamIdentity) {
-            upstreamIdentity = identity
-            mainHandler.removeCallbacks(recover)
-            if (upstreamChanges.update(identity)) {
-                mainHandler.postDelayed(recover, 1_500)
+        val changed = upstreamChanges.update(identity)
+        if (started && identity != upstreamIdentity) {
+            val vpn = service as? android.net.VpnService
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP_MR1) {
+                runCatching { vpn?.setUnderlyingNetworks(selected?.let { arrayOf(it.key) }) }
             }
         }
+        upstreamIdentity = identity
         val dnsList = selected?.value
             ?.dnsList
             .orEmpty()
             .map { address -> address.asSocketAddressText(DNS_PORT) }
             .distinct()
-        if (dnsList == currentDnsList) {
+        if (!changed && dnsList == currentDnsList) {
             return
         }
         currentDnsList = dnsList

@@ -115,6 +115,11 @@ class CoreController {
     if (preloadInvoke == null) {
       return _interface.setupConfig(params);
     }
+    if (_interface is CoreLib) {
+      final message = await _interface.setupConfig(params);
+      if (message.isEmpty) await preloadInvoke();
+      return message;
+    }
     final (result, _) = await (
       _interface.setupConfig(params),
       preloadInvoke(),
