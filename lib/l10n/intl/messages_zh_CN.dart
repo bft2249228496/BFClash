@@ -1005,6 +1005,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetEnableDesc": MessageLookupByLibrary.simpleMessage(
       "Tailscale 地址和域名将走此网络，会重新加载配置；关闭后保留登录状态。",
     ),
+    "tailnetExit": MessageLookupByLibrary.simpleMessage("出口节点"),
+    "tailnetExitDown": MessageLookupByLibrary.simpleMessage(
+      "出口节点不可用。互联网流量已阻止，请选择其他节点或选“无”。",
+    ),
+    "tailnetLocal": MessageLookupByLibrary.simpleMessage("允许访问本地局域网"),
     "tailnetLogin": MessageLookupByLibrary.simpleMessage("登录"),
     "tailnetLogout": MessageLookupByLibrary.simpleMessage("退出登录"),
     "tailnetLogoutConfirm": MessageLookupByLibrary.simpleMessage(
@@ -1027,6 +1032,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetStatusOther": MessageLookupByLibrary.simpleMessage("未连接"),
     "tailnetStatusRunning": MessageLookupByLibrary.simpleMessage("已连接"),
     "tailnetStatusStarting": MessageLookupByLibrary.simpleMessage("正在连接"),
+    "tailnetSubnets": MessageLookupByLibrary.simpleMessage("接受子网路由"),
     "tailnetTitle": MessageLookupByLibrary.simpleMessage("Tailscale"),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("点击授权"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP并发"),

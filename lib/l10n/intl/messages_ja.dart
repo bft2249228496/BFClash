@@ -1155,6 +1155,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetEnableDesc": MessageLookupByLibrary.simpleMessage(
       "Tailscale のアドレスとドメインをこのネットワークにルーティングし、プロファイルを再読み込みします。無効にしてもログインは保持されます。",
     ),
+    "tailnetExit": MessageLookupByLibrary.simpleMessage("出口ノード"),
+    "tailnetExitDown": MessageLookupByLibrary.simpleMessage(
+      "出口ノードを利用できないため通信をブロック中です。別のノードまたは「なし」を選択してください。",
+    ),
+    "tailnetLocal": MessageLookupByLibrary.simpleMessage("ローカルネットワークへのアクセスを許可"),
     "tailnetLogin": MessageLookupByLibrary.simpleMessage("ログイン"),
     "tailnetLogout": MessageLookupByLibrary.simpleMessage("ログアウト"),
     "tailnetLogoutConfirm": MessageLookupByLibrary.simpleMessage(
@@ -1179,6 +1184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetStatusOther": MessageLookupByLibrary.simpleMessage("未接続"),
     "tailnetStatusRunning": MessageLookupByLibrary.simpleMessage("接続済み"),
     "tailnetStatusStarting": MessageLookupByLibrary.simpleMessage("接続中"),
+    "tailnetSubnets": MessageLookupByLibrary.simpleMessage("サブネットルートを受け入れる"),
     "tailnetTitle": MessageLookupByLibrary.simpleMessage("Tailscale"),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("タップして許可"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP同時接続"),

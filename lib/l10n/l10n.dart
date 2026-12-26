@@ -5790,6 +5790,41 @@ class AppLocalizations {
     );
   }
 
+  /// `Accept subnet routes`
+  String get tailnetSubnets {
+    return Intl.message(
+      'Accept subnet routes',
+      name: 'tailnetSubnets',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Exit node`
+  String get tailnetExit {
+    return Intl.message('Exit node', name: 'tailnetExit', desc: '', args: []);
+  }
+
+  /// `Allow access to the local network`
+  String get tailnetLocal {
+    return Intl.message(
+      'Allow access to the local network',
+      name: 'tailnetLocal',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The exit node is unavailable. Internet traffic is blocked until you select another node or None.`
+  String get tailnetExitDown {
+    return Intl.message(
+      'The exit node is unavailable. Internet traffic is blocked until you select another node or None.',
+      name: 'tailnetExitDown',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Enable Tailscale`
   String get tailnetEnable {
     return Intl.message(
