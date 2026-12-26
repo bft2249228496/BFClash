@@ -74,6 +74,8 @@ void main() {
       of: find.byKey(const ValueKey('CCS纽约')),
       matching: find.byIcon(Icons.drag_handle),
     );
+    await tester.ensureVisible(handle);
+    await tester.pumpAndSettle();
     expect(handle.hitTestable(), findsOneWidget);
     final drag = await tester.startGesture(tester.getCenter(handle));
     await drag.moveBy(const Offset(0, -20));
