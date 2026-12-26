@@ -691,6 +691,7 @@
   "portLabel": "端口",
   "stateOn": "已开启",
   "stateOff": "已关闭",
+  "tailnetCoreUnsupported": "此 Rust 测试版暂不支持连接 Tailscale。已保留原有设置和登录数据。",
   "tailnetTitle": "Tailscale",
   "tailnetDesc": "连接私有网络并查看设备",
   "tailnetEnable": "启用 Tailscale",

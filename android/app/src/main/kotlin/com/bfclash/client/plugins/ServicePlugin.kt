@@ -43,7 +43,7 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             "getRunTime" -> getRunTime(result)
             "syncState" -> syncState(call, result)
             "start" -> start(result)
-            "stop" -> stop(result)
+            "stop" -> stop(call.arguments == true, result)
             else -> result.notImplemented()
         }
     }
@@ -102,9 +102,13 @@ class ServicePlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
         result.success(true)
     }
 
-    private fun stop(result: MethodChannel.Result) {
-        ServiceState.requestStop()
-        result.success(true)
+    private fun stop(waitForRelease: Boolean, result: MethodChannel.Result) {
+        val request = ServiceState.requestStop()
+        if (waitForRelease) {
+            scope.launch { result.success(request.await()) }
+        } else {
+            result.success(true)
+        }
     }
 
     private fun sendEvent(value: String?) {

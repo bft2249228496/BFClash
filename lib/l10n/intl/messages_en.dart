@@ -1382,6 +1382,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "If Android asks to open your browser, allow it to continue signing in.",
     ),
+    "tailnetCoreUnsupported": MessageLookupByLibrary.simpleMessage(
+      "This Rust beta cannot connect to Tailscale. Your saved settings and sign-in data are preserved.",
+    ),
     "tailnetDesc": MessageLookupByLibrary.simpleMessage(
       "Connect to your private network and view devices",
     ),

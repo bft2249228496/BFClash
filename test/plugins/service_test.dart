@@ -85,6 +85,7 @@ void main() {
       expect(await Service().start(), isTrue);
       expect(await Service().stop(), isFalse);
       expect(calls.map((call) => call.method), ['start', 'stop']);
+      expect(calls.last.arguments, bfcoreAndroid ? true : null);
     });
 
     test('an absent start or stop result is treated as failure', () async {

@@ -123,13 +123,15 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
     )) {
       throw StateError('Tailscale outbound name conflicts with the profile');
     }
-    proxies.add({
-      'name': bfclashTailscaleOutboundName,
-      'type': 'tailscale',
-      'state-dir': 'bfclash-tailscale',
-      'udp': true,
-      'bfclash-auto-route': true,
-    });
+    if (!bfcoreAndroid) {
+      proxies.add({
+        'name': bfclashTailscaleOutboundName,
+        'type': 'tailscale',
+        'state-dir': 'bfclash-tailscale',
+        'udp': true,
+        'bfclash-auto-route': true,
+      });
+    }
     rawConfig['proxies'] = proxies;
   }
   final realPatchConfig = data.realPatchConfig;
@@ -243,6 +245,9 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
   final rawDns = rawConfig['dns'] is Map
       ? Map<String, dynamic>.from(rawConfig['dns'] as Map)
       : <String, dynamic>{};
+  if (bfcoreAndroid && rawDns['fake-ip-range6'] == '') {
+    rawDns.remove('fake-ip-range6');
+  }
   rawConfig['dns'] = rawDns;
   final isEnableDns = rawDns['enable'] == true;
   const systemDns = 'system://';
@@ -278,7 +283,11 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
     );
     policy.putIfAbsent(
       '+.ts.net',
-      () => ['ts://$bfclashTailscaleOutboundName'],
+      () => [
+        bfcoreAndroid
+            ? 'rcode://refused'
+            : 'ts://$bfclashTailscaleOutboundName',
+      ],
     );
     dns['nameserver-policy'] = policy;
     rawConfig['dns'] = dns;
@@ -335,6 +344,14 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
     rawConfig['proxy-groups'] = data.proxyGroups;
   }
   _upgradeLegacyHealthCheckUrls(rawConfig);
+  if (bfcoreAndroid && data.tailscaleEnabled) {
+    rules = [
+      'DOMAIN-SUFFIX,ts.net,REJECT',
+      'IP-CIDR,100.64.0.0/10,REJECT,no-resolve',
+      'IP-CIDR6,fd7a:115c:a1e0::/48,REJECT,no-resolve',
+      ...rules,
+    ];
+  }
   rawConfig['rules'] = rules;
   final yaml = await _encodeYaml(Map<String, dynamic>.from(rawConfig));
   return (yaml: yaml, md5: yaml.toMd5());

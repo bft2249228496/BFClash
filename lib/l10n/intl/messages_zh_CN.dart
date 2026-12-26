@@ -996,6 +996,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "如果系统弹出「启动应用」确认，请允许打开浏览器，再继续授权。",
     ),
+    "tailnetCoreUnsupported": MessageLookupByLibrary.simpleMessage(
+      "此 Rust 测试版暂不支持连接 Tailscale。已保留原有设置和登录数据。",
+    ),
     "tailnetDesc": MessageLookupByLibrary.simpleMessage("连接私有网络并查看设备"),
     "tailnetDevices": MessageLookupByLibrary.simpleMessage("设备"),
     "tailnetDisabled": MessageLookupByLibrary.simpleMessage(

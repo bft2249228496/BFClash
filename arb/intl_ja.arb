@@ -691,6 +691,7 @@
   "portLabel": "ポート",
   "stateOn": "オン",
   "stateOff": "オフ",
+  "tailnetCoreUnsupported": "この Rust ベータ版では Tailscale に接続できません。設定とログイン情報は保持されています。",
   "tailnetTitle": "Tailscale",
   "tailnetDesc": "プライベートネットワークに接続してデバイスを表示",
   "tailnetEnable": "Tailscale を有効にする",

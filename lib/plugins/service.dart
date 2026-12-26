@@ -71,7 +71,11 @@ class Service {
   }
 
   Future<bool> stop() async {
-    return await methodChannel.invokeMethod<bool>('stop') ?? false;
+    return await methodChannel.invokeMethod<bool>(
+          'stop',
+          bfcoreAndroid ? true : null,
+        ) ??
+        false;
   }
 
   Future<String> init() async {

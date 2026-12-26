@@ -115,6 +115,7 @@ const keyboardModifierListEquality = SetEquality<KeyboardModifier>();
 
 const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
+const bfcoreAndroid = bool.fromEnvironment('BFCORE_ANDROID');
 const bfclashTailscaleOutboundName = 'BfClash-Tailscale';
 const profilesStoreKey = PageStorageKey<String>('profiles');
 

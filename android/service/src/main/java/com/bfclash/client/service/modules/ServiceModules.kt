@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 internal interface ServiceModule {
     fun start()
@@ -26,7 +27,12 @@ internal class ServiceModules(
         val nextScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         val nextModules = listOf(
             NotificationModule(service, nextScope),
-            NetworkObserveModule(service, recoverTunnel),
+            NetworkObserveModule(service, recoverTunnel?.let { recover ->
+                {
+                    nextScope.launch(Dispatchers.IO) { recover() }
+                    Unit
+                }
+            }),
             SuspendModule(service, nextScope),
         ) + listOfNotNull(recoverTunnel?.let { TunnelHealthModule(service, nextScope, it) })
         val startedModules = mutableListOf<ServiceModule>()

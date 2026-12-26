@@ -145,7 +145,7 @@ class SetupAction extends _$SetupAction {
   }
 
   Future<bool> _start(_RunRequest request) async {
-    if (request.initialize) {
+    if (request.initialize || system.isAndroid) {
       var applied = false;
       try {
         applied = await applyProfile(
