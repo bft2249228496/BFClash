@@ -5775,16 +5775,6 @@ class AppLocalizations {
     return Intl.message('Off', name: 'stateOff', desc: '', args: []);
   }
 
-  /// `This Rust beta cannot connect to Tailscale. Your saved settings and sign-in data are preserved.`
-  String get tailnetCoreUnsupported {
-    return Intl.message(
-      'This Rust beta cannot connect to Tailscale. Your saved settings and sign-in data are preserved.',
-      name: 'tailnetCoreUnsupported',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Tailscale`
   String get tailnetTitle {
     return Intl.message('Tailscale', name: 'tailnetTitle', desc: '', args: []);

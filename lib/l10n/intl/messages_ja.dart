@@ -1144,9 +1144,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "Android にブラウザの起動確認が表示されたら、許可してログインを続けてください。",
     ),
-    "tailnetCoreUnsupported": MessageLookupByLibrary.simpleMessage(
-      "この Rust ベータ版では Tailscale に接続できません。設定とログイン情報は保持されています。",
-    ),
     "tailnetDesc": MessageLookupByLibrary.simpleMessage(
       "プライベートネットワークに接続してデバイスを表示",
     ),

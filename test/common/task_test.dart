@@ -49,7 +49,8 @@ void main() {
               as YamlMap;
       final proxies = enabled['proxies'] as YamlList;
       if (bfcoreAndroid) {
-        expect(proxies, source['proxies']);
+        expect(proxies.length, 2);
+        expect(proxies.last['name'], bfclashTailscaleOutboundName);
         expect(enabled['dns'].containsKey('fake-ip-range6'), isFalse);
         expect(source['dns']['fake-ip-range6'], '');
         final policy = enabled['dns']['nameserver-policy'] as YamlMap;
@@ -58,9 +59,9 @@ void main() {
         expect(
           enabled['rules'],
           containsAllInOrder([
-            'DOMAIN-SUFFIX,ts.net,REJECT',
-            'IP-CIDR,100.64.0.0/10,REJECT,no-resolve',
-            'IP-CIDR6,fd7a:115c:a1e0::/48,REJECT,no-resolve',
+            'DOMAIN-SUFFIX,ts.net,$bfclashTailscaleOutboundName',
+            'IP-CIDR,100.64.0.0/10,$bfclashTailscaleOutboundName,no-resolve',
+            'IP-CIDR6,fd7a:115c:a1e0::/48,$bfclashTailscaleOutboundName,no-resolve',
           ]),
         );
         expect((source['dns']['nameserver-policy'] as Map).length, 1);

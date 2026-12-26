@@ -691,7 +691,6 @@
   "portLabel": "Порт",
   "stateOn": "Вкл.",
   "stateOff": "Выкл.",
-  "tailnetCoreUnsupported": "В этой бета-версии на Rust подключение к Tailscale недоступно. Настройки и данные входа сохранены.",
   "tailnetTitle": "Tailscale",
   "tailnetDesc": "Подключение к частной сети и список устройств",
   "tailnetEnable": "Включить Tailscale",

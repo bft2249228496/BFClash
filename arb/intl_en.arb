@@ -691,7 +691,6 @@
   "portLabel": "Port",
   "stateOn": "On",
   "stateOff": "Off",
-  "tailnetCoreUnsupported": "This Rust beta cannot connect to Tailscale. Your saved settings and sign-in data are preserved.",
   "tailnetTitle": "Tailscale",
   "tailnetDesc": "Connect to your private network and view devices",
   "tailnetEnable": "Enable Tailscale",

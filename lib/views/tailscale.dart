@@ -214,7 +214,6 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
   void initState() {
     super.initState();
     _core = ref.read(coreHandlerProvider);
-    if (bfcoreAndroid) return;
     _adbSession.bindCore(_core);
     _adbSession.addListener(_onAdbChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -515,12 +514,6 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
   @override
   Widget build(BuildContext context) {
     final labels = context.appLocalizations;
-    if (bfcoreAndroid) {
-      return CommonScaffold(
-        title: labels.tailnetTitle,
-        body: ListTile(title: Text(labels.tailnetCoreUnsupported)),
-      );
-    }
     final enabled = ref.watch(
       appSettingProvider.select((state) => state.tailscaleEnabled),
     );

@@ -123,15 +123,13 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
     )) {
       throw StateError('Tailscale outbound name conflicts with the profile');
     }
-    if (!bfcoreAndroid) {
-      proxies.add({
-        'name': bfclashTailscaleOutboundName,
-        'type': 'tailscale',
-        'state-dir': 'bfclash-tailscale',
-        'udp': true,
-        'bfclash-auto-route': true,
-      });
-    }
+    proxies.add({
+      'name': bfclashTailscaleOutboundName,
+      'type': 'tailscale',
+      'state-dir': 'bfclash-tailscale',
+      'udp': true,
+      'bfclash-auto-route': true,
+    });
     rawConfig['proxies'] = proxies;
   }
   final realPatchConfig = data.realPatchConfig;
@@ -346,9 +344,9 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
   _upgradeLegacyHealthCheckUrls(rawConfig);
   if (bfcoreAndroid && data.tailscaleEnabled) {
     rules = [
-      'DOMAIN-SUFFIX,ts.net,REJECT',
-      'IP-CIDR,100.64.0.0/10,REJECT,no-resolve',
-      'IP-CIDR6,fd7a:115c:a1e0::/48,REJECT,no-resolve',
+      'DOMAIN-SUFFIX,ts.net,$bfclashTailscaleOutboundName',
+      'IP-CIDR,100.64.0.0/10,$bfclashTailscaleOutboundName,no-resolve',
+      'IP-CIDR6,fd7a:115c:a1e0::/48,$bfclashTailscaleOutboundName,no-resolve',
       ...rules,
     ];
   }
