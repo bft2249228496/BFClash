@@ -1,6 +1,7 @@
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
 
+import 'bfcore_builder.dart';
 import 'build_cache.dart';
 import 'error.dart';
 import 'fingerprint.dart';
@@ -33,6 +34,7 @@ class BuildRequest {
     this.harnessDir,
     this.androidToolchain,
     this.signer,
+    this.environment,
   });
 
   final String rootDir;
@@ -41,6 +43,7 @@ class BuildRequest {
   final String? harnessDir;
   final AndroidToolchain? androidToolchain;
   final WindowsSigningBackend? signer;
+  final Map<String, String>? environment;
 }
 
 class BuildReport {
@@ -64,7 +67,13 @@ class BuildReport {
 Future<BuildReport> buildPlatform(BuildRequest request) async {
   final stopwatch = Stopwatch()..start();
   final target = request.target;
-  if (target.isLib && request.androidToolchain == null) {
+  final selection = BfCoreSelection.fromEnvironment(
+    request.environment,
+    request.rootDir,
+  );
+  if (target.isLib &&
+      selection.engine == CoreEngine.go &&
+      request.androidToolchain == null) {
     throw BuildException('Android target $target needs an NDK toolchain');
   }
   final rootDir = request.rootDir;
@@ -79,15 +88,27 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
     final dir => collectPackageInputs(dir),
   };
 
-  final core = await GoBuilder(
-    rootDir: rootDir,
-    config: config,
-    cache: cache,
-    notice: notice,
-    harnessInputs: harnessInputs,
-    androidToolchain: request.androidToolchain,
-    signer: signer,
-  ).build(target);
+  final core = switch (selection.engine) {
+    CoreEngine.go => await GoBuilder(
+      rootDir: rootDir,
+      config: config,
+      cache: cache,
+      notice: notice,
+      harnessInputs: harnessInputs,
+      androidToolchain: request.androidToolchain,
+      signer: signer,
+    ).build(target),
+    CoreEngine.bfcore => await BfCoreBuilder(
+      rootDir: rootDir,
+      config: config,
+      cache: cache,
+      notice: notice,
+      selection: selection,
+      harnessInputs: harnessInputs,
+      androidToolchain: request.androidToolchain,
+      signer: signer,
+    ).build(target),
+  };
   if (!target.hasHelper) {
     _log.info('Done in ${stopwatch.elapsed}: ${core.primaryOutput}');
     return _report([core]);
