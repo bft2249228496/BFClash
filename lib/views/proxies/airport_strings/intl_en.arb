@@ -1,0 +1,17 @@
+{
+  "title": "Provider usage",
+  "note": "Usage checks never update nodes. Failed checks keep the last reading.",
+  "add": "Add provider",
+  "edit": "Edit usage URL",
+  "link": "Usage URL",
+  "hint": "Use the official HTTPS subscription URL. Full backups include this URL and its last reading.",
+  "invalid": "Check the HTTPS URL and use a unique name.",
+  "error": "Cannot access saved usage",
+  "cached": "Offline · last reading",
+  "failed": "Usage unavailable",
+  "stamp": "Updated",
+  "remove": "Remove this URL and reading? Nodes will not change.",
+  "show": "Show URL",
+  "hide": "Hide URL",
+  "history": "Saved reading"
+}

@@ -30,6 +30,14 @@
 
 ---
 
+## Provider usage
+
+Open Provider usage from the proxy settings and add the provider’s HTTPS subscription URL. The node source stays separate. Opening the panel checks readings older than 30 minutes. You can also refresh a single entry or replace its URL. The panel reads usage and quota from response headers and keeps the last timestamped reading if a check fails.
+
+Full local and WebDAV backups contain private URLs and readings. Keep them secure. A profiles-only restore skips this data. Full restores match providers by name and retain the newer URL and the latest reading for the same URL. Device readings are never added together.
+
+[Mobile light preview](docs/screenshots/airport/mobile.png) · [Desktop dark preview](docs/screenshots/airport/desktop.png) (sample data)
+
 ## 🌟 Highlights
 
 - 🎨 **Precision Telemetry UI & 12 Curated Themes**: Ships with 12 distinct dark/light theme pairs (**Carbon [Default], Amber, Glacier, Party, Slate, Dracula, Sakura, Sunset, Ocean, Obsidian, Ember, Neon**) plus custom color seeding, featuring unified telemetry cards, theme-matched gradient headers, compact protocol pills, 4-bar latency meters, tabular numeric readouts, and switchable Android app icons (including Android 13+ monochrome themed icon support).

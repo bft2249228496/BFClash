@@ -27,6 +27,7 @@ class BackupAction extends _$BackupAction {
     final scriptFileNames = res[1];
     final configMap = ref.read(configProvider).toJson();
     configMap[MonitorSettings.backupKey] = await MonitorSettings().export();
+    configMap[AirportMeter.backupKey] = await AirportMeter.shared.export();
     configMap['version'] = await preferences.getVersion();
     return backupTask(configMap, [...profileFileNames, ...scriptFileNames]);
   }
@@ -69,6 +70,9 @@ class BackupAction extends _$BackupAction {
     );
     if (config == null) {
       return;
+    }
+    if (configMap?[AirportMeter.backupKey] != null) {
+      await AirportMeter.shared.restore(configMap![AirportMeter.backupKey]);
     }
     if (configMap?[MonitorSettings.backupKey] != null) {
       await MonitorSettings().restore(

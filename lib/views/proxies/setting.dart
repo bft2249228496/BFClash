@@ -1,3 +1,4 @@
+import 'package:bfclash/views/proxies/airport_meter.dart';
 import 'package:bfclash/views/proxies/komari.dart';
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/common/proxy_provider_sort.dart';
@@ -154,6 +155,14 @@ class ProxiesSetting extends StatelessWidget {
               );
             },
           ),
+        ),
+        ListTile(
+          leading: const Icon(Icons.donut_small_outlined),
+          title: Text(airportTitle(context)),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const AirportPage())),
         ),
         const _ProviderOrderSetting(),
       ],
