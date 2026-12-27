@@ -1141,6 +1141,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tailscale 設定を適用できません。現在のプロファイルを確認してください。",
     ),
     "tailnetAuthPending": MessageLookupByLibrary.simpleMessage("ログインリンクを待機中"),
+    "tailnetBrowserFallback": MessageLookupByLibrary.simpleMessage(
+      "ブラウザが開かない場合は、ログインリンクをコピーし、この端末のブラウザに貼り付けてください。リンクは共有しないでください。",
+    ),
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "Android にブラウザの起動確認が表示されたら、許可してログインを続けてください。",
     ),

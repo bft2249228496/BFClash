@@ -1427,6 +1427,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetAuthPending": MessageLookupByLibrary.simpleMessage(
       "Ожидание ссылки для входа",
     ),
+    "tailnetBrowserFallback": MessageLookupByLibrary.simpleMessage(
+      "Если браузер не открылся, скопируйте ссылку для входа и вставьте её в браузер на этом устройстве. Не делитесь ссылкой.",
+    ),
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "Если Android запросит разрешение на запуск браузера, подтвердите его, чтобы продолжить вход.",
     ),

@@ -5900,6 +5900,16 @@ class AppLocalizations {
     );
   }
 
+  /// `If the browser did not open, copy the sign-in link and paste it into your browser on this device. Do not share this link.`
+  String get tailnetBrowserFallback {
+    return Intl.message(
+      'If the browser did not open, copy the sign-in link and paste it into your browser on this device. Do not share this link.',
+      name: 'tailnetBrowserFallback',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `If Android asks to open your browser, allow it to continue signing in.`
   String get tailnetBrowserPrompt {
     return Intl.message(

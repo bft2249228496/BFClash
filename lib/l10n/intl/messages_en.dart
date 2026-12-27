@@ -1379,6 +1379,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "tailnetAuthPending": MessageLookupByLibrary.simpleMessage(
       "Waiting for sign-in link",
     ),
+    "tailnetBrowserFallback": MessageLookupByLibrary.simpleMessage(
+      "If the browser did not open, copy the sign-in link and paste it into your browser on this device. Do not share this link.",
+    ),
     "tailnetBrowserPrompt": MessageLookupByLibrary.simpleMessage(
       "If Android asks to open your browser, allow it to continue signing in.",
     ),

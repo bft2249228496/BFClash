@@ -330,17 +330,20 @@ void main() {
     const link = 'https://login.tailscale.com/a/example';
     final launches = <String>[];
     late _TailnetCore fake;
+    late bool rejectLaunch;
 
     Future<void> showPage(WidgetTester tester, {bool android = true}) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       fake = _TailnetCore()..signedOut = true;
       launches.clear();
+      rejectLaunch = false;
       const channel = MethodChannel('plugins.flutter.io/url_launcher');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
         if (call.method != 'launch') throw MissingPluginException();
         launches.add(call.arguments['url'] as String);
+        if (rejectLaunch) throw PlatformException(code: 'blocked');
         return true;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
@@ -383,6 +386,10 @@ void main() {
       await tester.tap(find.text('Open sign-in page'));
       await tester.pumpAndSettle();
       expect(launches, [link, link]);
+      expect(find.text('Copy link'), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('Copy link'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
     });
 
     testWidgets('Android opens an immediately available link on sign-in', (
@@ -393,6 +400,40 @@ void main() {
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
       expect(launches, [link]);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text('Copy link'), findsNothing);
+    });
+
+    testWidgets('manual launch failure offers a link only copied on request', (
+      tester,
+    ) async {
+      await showPage(tester);
+      fake.authUrl = link;
+      await tester.tap(find.text('Refresh status'));
+      await tester.pumpAndSettle();
+      rejectLaunch = true;
+      String? copied;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = call.arguments['text'] as String;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      await tester.tap(find.text('Open sign-in page'));
+      await tester.pumpAndSettle();
+      expect(copied, isNull);
+      await tester.tap(find.text('Copy link'));
+      await tester.pump();
+      expect(copied, link);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
     });
 
     testWidgets('a delayed link does not launch over another app', (
