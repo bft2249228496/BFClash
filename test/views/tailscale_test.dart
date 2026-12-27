@@ -42,6 +42,7 @@ class _TailnetCore extends CoreHandlerInterface {
     Object? arguments,
     Duration? timeout,
   }) async {
+    if (method == CoreMethod.startTailscaleLogin) return true as T;
     if (method == CoreMethod.startTailscaleADB ||
         method == CoreMethod.stopTailscaleADBPort) {
       return true as T;
@@ -323,6 +324,114 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enable Tailscale to connect.'), findsOneWidget);
     expect(fake.calls, 0);
+  });
+
+  group('Tailscale sign-in', () {
+    const link = 'https://login.tailscale.com/a/example';
+    final launches = <String>[];
+    late _TailnetCore fake;
+
+    Future<void> showPage(WidgetTester tester, {bool android = true}) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      fake = _TailnetCore()..signedOut = true;
+      launches.clear();
+      const channel = MethodChannel('plugins.flutter.io/url_launcher');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'launch') throw MissingPluginException();
+        launches.add(call.arguments['url'] as String);
+        return true;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final container = ProviderContainer(
+        overrides: [
+          appSettingProvider.overrideWithBuild(
+            (_, _) => const AppSettingProps(tailscaleEnabled: true),
+          ),
+          coreStatusProvider.overrideWithBuild((_, _) => CoreStatus.connected),
+          coreHandlerProvider.overrideWithValue(CoreController.scoped(fake)),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: TestApp(
+            locale: const Locale('en'),
+            child: TailscaleView(androidForTesting: android),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Android opens the delayed link once on the first tap', (
+      tester,
+    ) async {
+      await showPage(tester);
+      await tester.tap(find.text('Sign in'));
+      await tester.pump();
+      expect(launches, isEmpty);
+      fake.authUrl = link;
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(launches, [link]);
+      await tester.tap(find.text('Refresh status'));
+      await tester.pumpAndSettle();
+      expect(launches, [link]);
+      await tester.tap(find.text('Open sign-in page'));
+      await tester.pumpAndSettle();
+      expect(launches, [link, link]);
+    });
+
+    testWidgets('Android opens an immediately available link on sign-in', (
+      tester,
+    ) async {
+      await showPage(tester);
+      fake.authUrl = link;
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      expect(launches, [link]);
+    });
+
+    testWidgets('a delayed link does not launch over another app', (
+      tester,
+    ) async {
+      await showPage(tester);
+      await tester.tap(find.text('Sign in'));
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      fake.authUrl = link;
+      await tester.pump(const Duration(seconds: 1));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(launches, isEmpty);
+      expect(find.text('Open sign-in page'), findsOneWidget);
+    });
+
+    testWidgets('Android rejects a lookalike login host', (tester) async {
+      await showPage(tester);
+      fake.authUrl = 'https://login.tailscale.com.example.org/a/test';
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      expect(launches, isEmpty);
+      expect(
+        find.text('Unable to contact Tailscale. Check the core and try again.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('desktop still waits for manual browser launch', (
+      tester,
+    ) async {
+      await showPage(tester, android: false);
+      fake.authUrl = link;
+      await tester.tap(find.text('Sign in'));
+      await tester.pumpAndSettle();
+      expect(launches, isEmpty);
+      expect(find.text('Open sign-in page'), findsOneWidget);
+    });
   });
 
   testWidgets('Android shows the browser confirmation tip with an auth link', (
