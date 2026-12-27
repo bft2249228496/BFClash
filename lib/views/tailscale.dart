@@ -201,7 +201,10 @@ class TailscaleView extends ConsumerStatefulWidget {
   ConsumerState<TailscaleView> createState() => _TailscaleViewState();
 }
 
-class _TailscaleViewState extends ConsumerState<TailscaleView> {
+class _TailscaleViewState extends ConsumerState<TailscaleView>
+    with WidgetsBindingObserver {
+  Timer? _browserTimer;
+  bool _showBrowserFallback = false;
   bool _busy = false;
   String? _error;
   String? _notice;
@@ -213,6 +216,7 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _core = ref.read(coreHandlerProvider);
     _adbSession.bindCore(_core);
     _adbSession.addListener(_onAdbChanged);
@@ -229,6 +233,8 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _browserTimer?.cancel();
     _adbSession.removeListener(_onAdbChanged);
     super.dispose();
   }
@@ -368,18 +374,75 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
     }
   }
 
-  Future<void> _openLogin() async {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _browserTimer?.cancel();
+    }
+  }
+
+  Uri? get _loginUri {
     final uri = Uri.tryParse(_status?['authUrl'] as String? ?? '');
     if (uri == null ||
         uri.scheme != 'https' ||
         uri.host.toLowerCase() != 'login.tailscale.com' ||
-        uri.userInfo.isNotEmpty) {
+        uri.userInfo.isNotEmpty ||
+        uri.port != 443) {
+      return null;
+    }
+    return uri;
+  }
+
+  Future<void> _openLogin() async {
+    final uri = _loginUri;
+    if (uri == null) {
       setState(() => _error = context.appLocalizations.tailnetRequestFailed);
       return;
     }
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) &&
-        mounted) {
-      setState(() => _error = context.appLocalizations.tailnetRequestFailed);
+    _browserTimer?.cancel();
+    setState(() {
+      _error = null;
+      _showBrowserFallback = false;
+    });
+    void showFallback() {
+      if (!mounted || _loginUri != uri) return;
+      setState(() {
+        if (_isAndroid) {
+          _showBrowserFallback = true;
+        } else {
+          _error = context.appLocalizations.tailnetRequestFailed;
+        }
+      });
+    }
+
+    final timer = _browserTimer = _isAndroid
+        ? Timer(const Duration(seconds: 2), showFallback)
+        : null;
+    try {
+      if (await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      ).timeout(const Duration(seconds: 5))) {
+        return;
+      }
+    } on Exception {
+      // The launcher can throw or return false when Android rejects an intent.
+    }
+    if (timer != null && !timer.isActive) return;
+    timer?.cancel();
+    showFallback();
+  }
+
+  Future<void> _copyLoginLink() async {
+    final uri = _loginUri;
+    if (uri == null) return;
+    await Clipboard.setData(ClipboardData(text: uri.toString()));
+    if (mounted) {
+      context.showNotifier(
+        context.appLocalizations.copySuccess,
+        level: MessageLevel.success,
+      );
     }
   }
 
@@ -580,6 +643,13 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
                     onPressed: _busy ? null : _openLogin,
                     child: Text(labels.tailnetOpenLogin),
                   ),
+                if (_showBrowserFallback &&
+                    state != 'Running' &&
+                    _loginUri != null)
+                  OutlinedButton(
+                    onPressed: _busy ? null : _copyLoginLink,
+                    child: Text(labels.copyLink),
+                  ),
                 if (state == 'Running')
                   OutlinedButton(
                     onPressed: _busy ? null : _logout,
@@ -596,7 +666,11 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
             if (_isAndroid && authUrl.isNotEmpty && state != 'Running')
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                child: Text(labels.tailnetBrowserPrompt),
+                child: Text(
+                  _showBrowserFallback && _loginUri != null
+                      ? labels.tailnetBrowserFallback
+                      : labels.tailnetBrowserPrompt,
+                ),
               ),
             if (_isAndroid)
               ListTile(

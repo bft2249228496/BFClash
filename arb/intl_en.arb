@@ -701,6 +701,7 @@
   "tailnetStatus": "Connection status",
   "tailnetLogin": "Sign in",
   "tailnetOpenLogin": "Open sign-in page",
+  "tailnetBrowserFallback": "If the browser did not open, copy the sign-in link and paste it into your browser on this device. Do not share this link.",
   "tailnetBrowserPrompt": "If Android asks to open your browser, allow it to continue signing in.",
   "tailnetRefresh": "Refresh status",
   "tailnetDevices": "Devices",
