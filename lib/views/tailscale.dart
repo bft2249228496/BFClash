@@ -344,8 +344,14 @@ class _TailscaleViewState extends ConsumerState<TailscaleView> {
             .timeout(const Duration(seconds: 5));
         if (!mounted) return;
         setState(() => _status = status);
-        if ((status['authUrl'] as String? ?? '').isNotEmpty ||
-            status['state'] == 'Running') {
+        if (status['state'] == 'Running') return;
+        if ((status['authUrl'] as String? ?? '').isNotEmpty) {
+          if (_isAndroid &&
+              ModalRoute.of(context)?.isCurrent == true &&
+              WidgetsBinding.instance.lifecycleState ==
+                  AppLifecycleState.resumed) {
+            await _openLogin();
+          }
           return;
         }
         await Future<void>.delayed(const Duration(seconds: 1));
