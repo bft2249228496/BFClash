@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:archive/archive.dart';
+import 'package:bfclash/common/shared_archive.dart';
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/database/database.dart' as db;
 import 'package:bfclash/enum/enum.dart';
@@ -125,11 +127,20 @@ void main() {
           } else if (request.method == 'MKCOL') {
             request.response.statusCode = 405;
           } else if (request.method == 'PUT') {
+            expect(
+              request.headers.value(
+                remote == null ? 'if-none-match' : 'if-match',
+              ),
+              remote == null ? '*' : '"test"',
+            );
             request.response.statusCode = refusePut ? 401 : 201;
             if (!refusePut) remote = List.of(body);
           } else if (request.method == 'GET') {
-            request.response.statusCode = 200;
-            request.response.add(corruptGet ? [1, 2, 3] : remote!);
+            request.response.statusCode = remote == null ? 404 : 200;
+            if (remote != null) {
+              request.response.headers.set('etag', '"test"');
+              request.response.add(corruptGet ? [1, 2, 3] : remote!);
+            }
           } else {
             request.response.statusCode = 405;
           }
@@ -142,7 +153,7 @@ void main() {
         uri: 'http://127.0.0.1:${server.port}/isolated',
         user: 'fixture',
         password: 'fixture',
-        fileName: 'ui-roundtrip.zip',
+        fileName: 'backup.zip',
       );
       final container = ProviderContainer(
         overrides: [
@@ -250,6 +261,33 @@ void main() {
         expect(find.text(loc.backupSuccess), findsOneWidget);
         expect(sha256.convert(remote!).toString(), action.digest);
         expect(File(action.lastArchive!).existsSync(), isFalse);
+        final native = ZipDecoder().decodeBytes(remote!);
+        final config =
+            jsonDecode(utf8.decode(native.findFile('config.json')!.content))
+                as Map<String, dynamic>;
+        config['davProps'] = props
+            .copyWith(uri: 'http://127.0.0.1:1/old')
+            .toJson();
+        native.addFile(ArchiveFile.string('config.json', jsonEncode(config)));
+        native.addFile(
+          ArchiveFile.string(
+            gateEntry,
+            jsonEncode({
+              'schema': 2,
+              'mode': 'dark',
+              'profiles': [
+                {
+                  'name': 'Fixture profile',
+                  'active': true,
+                  'yaml': 'proxies: []\nmode: global',
+                  'updatedAtMs': 21,
+                  'selectedMap': {'group': 'node'},
+                },
+              ],
+            }),
+          ),
+        );
+        remote = ZipEncoder().encode(native);
         await dismiss();
         await tester.runAsync(() async {
           await database.delete(database.profileRuleLinks).go();
@@ -281,6 +319,7 @@ void main() {
         await restore();
         expect(find.text(loc.restoreSuccess), findsOneWidget);
         expect(action.applied, 1);
+        expect(container.read(davSettingProvider)?.uri, props.uri);
         expect(
           (await tester.runAsync(
             () => database.profilesDao.query().get(),
@@ -314,12 +353,25 @@ void main() {
         );
         expect(
           File(p.join(root.path, 'profiles/1.yaml')).readAsStringSync(),
-          'proxies: []',
+          'proxies: []\nmode: global',
+        );
+        expect(
+          (await tester.runAsync(
+            () => database.profilesDao.query().get(),
+          ))!.single.selectedMap,
+          {'group': 'node'},
         );
         expect(
           File(p.join(root.path, 'scripts/2.js')).readAsStringSync(),
           'export default 1;',
         );
+        await dismiss();
+        await tester.tap(find.text(loc.backup).first);
+        await waitForDialog();
+        expect(find.text(loc.backupSuccess), findsOneWidget);
+        final carried = gateData(ZipDecoder().decodeBytes(remote!))!;
+        expect(carried['mode'], 'dark');
+        expect(carried.containsKey('profiles'), false);
         await dismiss();
         final savedDigest = sha256.convert(remote!).toString();
         refusePut = true;

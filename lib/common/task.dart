@@ -6,6 +6,7 @@ import 'package:archive/archive_io.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:bfclash/common/common.dart';
+import 'package:bfclash/common/shared_archive.dart';
 import 'package:bfclash/database/database.dart';
 import 'package:bfclash/enum/enum.dart';
 import 'package:bfclash/models/models.dart';
@@ -711,16 +712,23 @@ Future<String> writeBackupArchive({
   return zipFilePath;
 }
 
-Future<MigrationData> restoreTask() async {
-  return compute<RootIsolateToken, MigrationData>(
+Future<MigrationData> restoreTask({
+  List<Profile> localProfiles = const [],
+  bool onlyProfiles = false,
+}) async {
+  return compute<(RootIsolateToken, List<Profile>, bool), MigrationData>(
     _restoreTask,
-    RootIsolateToken.instance!,
+    (RootIsolateToken.instance!, localProfiles, onlyProfiles),
   );
 }
 
-Future<MigrationData> _restoreTask(RootIsolateToken token) async {
-  BackgroundIsolateBinaryMessenger.ensureInitialized(token);
+Future<MigrationData> _restoreTask(
+  (RootIsolateToken, List<Profile>, bool) args,
+) async {
+  BackgroundIsolateBinaryMessenger.ensureInitialized(args.$1);
   return readBackupArchive(
+    localProfiles: args.$2,
+    onlyProfiles: args.$3,
     backupFilePath: await appPath.backupFilePath,
     restoreDirPath: await appPath.restoreDirPath,
     homeDirPath: await appPath.homeDirPath,
@@ -748,25 +756,42 @@ String? _restoreEntryPath(String restoreDirPath, String name) {
 
 @visibleForTesting
 Future<MigrationData> readBackupArchive({
+  List<Profile> localProfiles = const [],
+  bool onlyProfiles = false,
   required String backupFilePath,
   required String restoreDirPath,
   required String homeDirPath,
 }) async {
   final zipDecoder = ZipDecoder();
   final input = InputFileStream(backupFilePath);
-  final archive = zipDecoder.decodeStream(input);
-  final dir = Directory(restoreDirPath);
-  await dir.create(recursive: true);
-  for (final file in archive.files) {
-    final outPath = _restoreEntryPath(restoreDirPath, file.name);
-    if (outPath == null) {
-      continue;
+  late final Map<String, dynamic>? gate;
+  try {
+    final archive = zipDecoder.decodeStream(input);
+    gate = gateData(archive);
+    if (gate != null &&
+        gate.containsKey('profiles') &&
+        (onlyProfiles || archive.findFile(configJsonName) == null)) {
+      await Directory(restoreDirPath).create(recursive: true);
+      return await applyGateProfiles(
+        gate,
+        MigrationData(profiles: localProfiles),
+        homeDirPath,
+      );
     }
-    final outputStream = OutputFileStream(outPath);
-    file.writeContent(outputStream);
-    await outputStream.close();
+    final dir = Directory(restoreDirPath);
+    await dir.create(recursive: true);
+    for (final file in archive.files) {
+      final outPath = _restoreEntryPath(restoreDirPath, file.name);
+      if (outPath == null) {
+        continue;
+      }
+      final outputStream = OutputFileStream(outPath);
+      file.writeContent(outputStream);
+      await outputStream.close();
+    }
+  } finally {
+    await input.close();
   }
-  await input.close();
   final restoreConfigFile = File(join(restoreDirPath, configJsonName));
   if (!await restoreConfigFile.exists()) {
     throw MessageException(currentAppLocalizations.invalidBackupFile);
@@ -774,6 +799,7 @@ Future<MigrationData> readBackupArchive({
   final restoreConfigMap =
       json.decode(await restoreConfigFile.readAsString())
           as Map<String, Object?>?;
+  final overlay = gate != null && gate.containsKey('profiles');
   final version = restoreConfigMap?['version'] ?? 0;
   MigrationData migrationData = MigrationData(configMap: restoreConfigMap);
   if (version == 0 && restoreConfigMap != null) {
@@ -782,10 +808,13 @@ Future<MigrationData> readBackupArchive({
       sourcePath: restoreDirPath,
       targetPath: homeDirPath,
     );
-    return migrationData;
+    return overlay
+        ? applyGateProfiles(gate, migrationData, homeDirPath)
+        : migrationData;
   }
   final backupDatabaseFile = File(join(restoreDirPath, backupDatabaseName));
   if (!await backupDatabaseFile.exists()) {
+    if (overlay) throw const FormatException('Missing BFClash database');
     return migrationData;
   }
   final database = Database(
@@ -818,14 +847,20 @@ Future<MigrationData> readBackupArchive({
         to: _getScriptPath(homeDirPath, item.id.toString()),
       ),
     );
-    await _copyWithMapList([...profilesMigration, ...scriptsMigration]);
-    return migrationData.copyWith(
+    await _copyWithMapList([
+      if (!overlay) ...profilesMigration,
+      ...scriptsMigration,
+    ]);
+    final native = migrationData.copyWith(
       profiles: profiles,
       scripts: scripts,
       rules: results[2].cast<Rule>(),
       links: results[3].cast<ProfileRuleLink>(),
       proxyGroups: results[4].cast<ProxyGroup>(),
     );
+    return overlay
+        ? await applyGateProfiles(gate, native, homeDirPath)
+        : native;
   } finally {
     await database.close();
   }

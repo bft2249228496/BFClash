@@ -2,9 +2,13 @@ import 'dart:async';
 import 'dart:io' as io;
 
 import 'package:bfclash/common/common.dart';
+import 'package:bfclash/common/shared_archive.dart';
 import 'package:bfclash/enum/enum.dart';
 import 'package:bfclash/models/models.dart';
 import 'package:flutter/foundation.dart';
+
+Uint8List _composeShared((Uint8List, Uint8List?) input) =>
+    preserveGateSettings(input.$1, input.$2);
 
 typedef DAVClientFactory = DAVClient Function(DAVProps props);
 
@@ -32,25 +36,43 @@ class DAVClient {
 
   String get root => '/$appName';
 
-  static const legacyRoot = '/Lansway';
-
   String get backupFile => '$root/$fileName';
 
   Future<bool> backup(String localFilePath) async {
     await client.mkcol(root);
-    await client.put(backupFile, await io.File(localFilePath).readAsBytes());
+    final local = await io.File(localFilePath).readAsBytes();
+    if (fileName != defaultDavFileName) {
+      await client.put(backupFile, local);
+      return true;
+    }
+    Uint8List? previous;
+    String? condition;
+    try {
+      final remote = await client.snapshot(backupFile);
+      previous = remote.bytes;
+      final tag = remote.tag;
+      if (tag != null && tag.startsWith('"') && tag.endsWith('"')) {
+        condition = tag;
+      }
+    } on DAVException catch (error) {
+      if (error.statusCode != 404) rethrow;
+      condition = '*';
+    }
+    final bytes = await compute(_composeShared, (local, previous));
+    if (condition == null &&
+        !listEquals(previous, await client.get(backupFile))) {
+      throw const FormatException('WebDAV backup changed');
+    }
+    await client.put(backupFile, bytes, condition: condition);
+    if (!listEquals(bytes, await client.get(backupFile))) {
+      throw const FormatException('WebDAV backup verification failed');
+    }
     return true;
   }
 
   Future<bool> restore() async {
     final backupFilePath = await appPath.backupFilePath;
-    Uint8List bytes;
-    try {
-      bytes = await client.get(backupFile);
-    } on DAVException catch (error) {
-      if (error.statusCode != 404 || root == legacyRoot) rethrow;
-      bytes = await client.get('$legacyRoot/$fileName');
-    }
+    final bytes = await client.get(backupFile);
     await io.File(backupFilePath).safeWriteAsBytes(bytes);
     return true;
   }

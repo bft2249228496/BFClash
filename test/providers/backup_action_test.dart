@@ -59,7 +59,7 @@ class _StubbedRestoreBackupAction extends BackupAction {
   final MigrationData data;
 
   @override
-  Future<MigrationData> loadRestoreData() async {
+  Future<MigrationData> loadRestoreData(RestoreOption option) async {
     final restoreDir = Directory(await appPath.restoreDirPath);
     await restoreDir.create(recursive: true);
     return data;

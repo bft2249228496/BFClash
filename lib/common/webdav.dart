@@ -83,12 +83,13 @@ class DAVTransport {
     );
   }
 
-  Future<void> put(String path, List<int> bytes) async {
+  Future<void> put(String path, List<int> bytes, {String? condition}) async {
     await _send(
       'PUT',
       path,
       body: bytes,
       headers: {
+        (condition == '*' ? 'If-None-Match' : 'If-Match'): ?condition,
         Headers.contentTypeHeader: 'application/octet-stream',
         Headers.contentLengthHeader: bytes.length,
       },
@@ -96,7 +97,9 @@ class DAVTransport {
     );
   }
 
-  Future<Uint8List> get(String path) async {
+  Future<Uint8List> get(String path) async => (await snapshot(path)).bytes;
+
+  Future<({Uint8List bytes, String? tag})> snapshot(String path) async {
     final response = await _send(
       'GET',
       path,
@@ -104,7 +107,10 @@ class DAVTransport {
       accept: const {200},
     );
     final data = response.data;
-    return data is List<int> ? Uint8List.fromList(data) : Uint8List(0);
+    return (
+      bytes: data is List<int> ? Uint8List.fromList(data) : Uint8List(0),
+      tag: response.headers.value('etag'),
+    );
   }
 
   Future<Response<dynamic>> _send(

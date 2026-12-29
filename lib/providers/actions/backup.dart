@@ -33,13 +33,17 @@ class BackupAction extends _$BackupAction {
   }
 
   @visibleForTesting
-  Future<MigrationData> loadRestoreData() => restoreTask();
+  Future<MigrationData> loadRestoreData(RestoreOption option) async =>
+      restoreTask(
+        onlyProfiles: option == RestoreOption.onlyProfiles,
+        localProfiles: await database.profilesDao.query().get(),
+      );
 
   Future<void> restore(RestoreOption option) async {
     final restoreDirPath = await appPath.restoreDirPath;
     final restoreDir = Directory(restoreDirPath);
     try {
-      final migrationData = await loadRestoreData();
+      final migrationData = await loadRestoreData(option);
       if (!await restoreDir.exists()) {
         throw MessageException(currentAppLocalizations.restoreException);
       }
@@ -57,6 +61,16 @@ class BackupAction extends _$BackupAction {
     );
     final isOverride = restoreStrategy == RestoreStrategy.override;
     final configMap = data.configMap;
+    if (configMap?['gateProfilesOnly'] == true) {
+      if (isOverride) {
+        await database.profilesDao.setAll(data.profiles);
+      } else {
+        await database.restore(data.profiles, [], [], [], []);
+      }
+      ref.read(currentProfileIdProvider.notifier).value =
+          configMap!['currentProfileId'] as int;
+      return;
+    }
     final config = option == RestoreOption.onlyProfiles || configMap == null
         ? null
         : Config.fromJson(configMap);
@@ -80,7 +94,9 @@ class BackupAction extends _$BackupAction {
         replace: isOverride,
       );
     }
-    ref.read(davSettingProvider.notifier).update((_) => config.davProps);
+    ref
+        .read(davSettingProvider.notifier)
+        .update((current) => current ?? config.davProps);
     ref.read(patchClashConfigProvider.notifier).value = config.patchClashConfig;
     ref.read(appSettingProvider.notifier).value = config.appSettingProps
         .copyWith(restoreStrategy: restoreStrategy);

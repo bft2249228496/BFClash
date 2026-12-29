@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:bfclash/common/common.dart';
 import 'package:bfclash/common/dav_client.dart';
 import 'package:bfclash/models/models.dart';
@@ -250,6 +251,12 @@ void main() {
       );
     }
 
+    List<int> nativeZip() => ZipEncoder().encode(
+      Archive()
+        ..addFile(ArchiveFile.string('config.json', '{}'))
+        ..addFile(ArchiveFile.string('database.sqlite', 'db')),
+    );
+
     File writeArchive(List<int> bytes) {
       return File(join(root.path, 'source.zip'))..writeAsBytesSync(bytes);
     }
@@ -270,11 +277,16 @@ void main() {
     });
 
     test('backup creates the collection and uploads the archive', () async {
-      final archive = writeArchive(List<int>.generate(32, (index) => index));
+      final archive = writeArchive(nativeZip());
 
       expect(await buildClient().backup(archive.path), isTrue);
 
-      expect(server.requests.map((item) => item.method), ['MKCOL', 'PUT']);
+      expect(server.requests.map((item) => item.method), [
+        'MKCOL',
+        'GET',
+        'PUT',
+        'GET',
+      ]);
       expect(server.requests.last.path, '/$appName/backup.zip');
       expect(server.files['/$appName/backup.zip'], archive.readAsBytesSync());
     });
@@ -286,7 +298,7 @@ void main() {
     });
 
     test('an existing collection is not an error', () async {
-      final archive = writeArchive(const [1, 2, 3]);
+      final archive = writeArchive(nativeZip());
       final client = buildClient();
 
       await client.backup(archive.path);
@@ -303,19 +315,29 @@ void main() {
       expect(File(join(root.path, 'backup.zip')).readAsBytesSync(), payload);
     });
 
-    test('restore falls back to the legacy Lansway collection', () async {
-      final payload = List<int>.generate(32, (index) => 255 - index);
-      server.files['/Lansway/backup.zip'] = payload;
+    test(
+      'missing shared backup never restores an obsolete collection',
+      () async {
+        final payload = List<int>.generate(32, (index) => 255 - index);
+        server.files['/Lansway/backup.zip'] = payload;
 
-      expect(await buildClient().restore(), isTrue);
+        await expectLater(
+          buildClient().restore(),
+          throwsA(isA<DAVException>()),
+        );
+        expect(server.requests.single.path, '/$appName/backup.zip');
+      },
+    );
 
-      expect(
-        server.requests
-            .where((item) => item.method == 'GET')
-            .map((item) => item.path),
-        ['/$appName/backup.zip', '/Lansway/backup.zip'],
+    test('write conflicts leave the original archive intact', () async {
+      final original = nativeZip();
+      server.files['/$appName/backup.zip'] = original;
+      server.responses.add((method: 'PUT', status: 412, headers: const {}));
+      await expectLater(
+        buildClient().backup(writeArchive(original).path),
+        throwsA(isA<DAVException>().having((e) => e.statusCode, 'status', 412)),
       );
-      expect(File(join(root.path, 'backup.zip')).readAsBytesSync(), payload);
+      expect(server.files['/$appName/backup.zip'], original);
     });
 
     test('restore reports the status the server sent', () async {
