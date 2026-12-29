@@ -57,9 +57,16 @@ Uint8List preserveGateSettings(Uint8List local, Uint8List? previous) {
   }
   final rows = gate.remove('profiles');
   if (rows is List) {
+    gate['scheduledIds'] = [
+      for (final row in rows.cast<Map<String, dynamic>>())
+        if (row['gateScheduled'] == true && row['profileId'] is String)
+          row['profileId'],
+    ];
     gate['scheduledSources'] = [
       for (final row in rows.cast<Map<String, dynamic>>())
-        if (row['gateScheduled'] == true && row['sourceUrl'] is String)
+        if (row['gateScheduled'] == true &&
+            row['profileId'] == null &&
+            row['sourceUrl'] is String)
           row['sourceUrl'],
     ];
   }
@@ -83,7 +90,18 @@ Future<MigrationData> applyGateProfiles(
   final files = <int, String>{};
   final remaining = [...native.profiles];
   int? active;
-  for (final row in rows.cast<Map<String, dynamic>>()) {
+  final items = rows.cast<Map<String, dynamic>>();
+  final ids = <int>{};
+  for (final row in items) {
+    final value = row['profileId'];
+    if (value == null) continue;
+    final id = value is String ? int.tryParse(value) : null;
+    if (id == null || id <= 0 || id.toString() != value || !ids.add(id)) {
+      throw const FormatException('Invalid or duplicate profileId');
+    }
+  }
+  for (final row in items) {
+    final sharedId = int.tryParse(row['profileId'] as String? ?? '');
     final name = (row['name'] as String).trim();
     final url = row['sourceUrl'] as String? ?? '';
     final uri = Uri.tryParse(url);
@@ -99,22 +117,29 @@ Future<MigrationData> applyGateProfiles(
       throw const FormatException('Invalid BFGate profile');
     }
     final index = remaining.indexWhere(
-      (p) => p.url == url && (url.isNotEmpty || p.label == name),
+      (p) => sharedId != null
+          ? p.id == sharedId
+          : !ids.contains(p.id) &&
+                p.url == url &&
+                (url.isNotEmpty || p.label == name),
     );
     final key = url.isEmpty ? 'local:$name' : url;
     var id = int.parse(
       sha256.convert(utf8.encode(key)).toString().substring(0, 15),
       radix: 16,
     );
-    while (files.containsKey(id) || native.profiles.any((p) => p.id == id)) {
+    while (ids.contains(id) ||
+        files.containsKey(id) ||
+        native.profiles.any((p) => p.id == id)) {
       id++;
     }
     final original = index < 0
-        ? Profile.normal(label: name, url: url).copyWith(id: id)
+        ? Profile.normal(label: name, url: url).copyWith(id: sharedId ?? id)
         : remaining.removeAt(index);
     final selected = row['selectedMap'];
     final profile = original.copyWith(
       label: name,
+      url: url,
       order: profiles.length,
       selectedMap: selected == null
           ? original.selectedMap

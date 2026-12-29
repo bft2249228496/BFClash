@@ -123,4 +123,63 @@ void main() {
       expect(result.configMap?['currentProfileId'], 42);
     },
   );
+
+  test(
+    'shared IDs survive rename, URL rotation and ordering beyond JS precision',
+    () async {
+      const a = 341087993429233664, b = 341087993429233665;
+      final native = MigrationData(
+        profiles: [
+          Profile.normal(
+            url: 'https://example.org/old',
+          ).copyWith(id: a, scriptId: 9, order: 0),
+          Profile.normal(
+            url: 'https://example.org/b',
+          ).copyWith(id: b, order: 1),
+        ],
+      );
+      final rows = [
+        for (final id in [b, a])
+          {
+            'profileId': id.toString(),
+            'name': 'renamed $id',
+            'sourceUrl': 'https://example.org/$id',
+            'yaml': 'proxies: []',
+            'active': id == a,
+          },
+      ];
+      final out = await applyGateProfiles(
+        {'profiles': rows},
+        native,
+        root.path,
+      );
+      expect(out.profiles.map((p) => p.id), [b, a]);
+      expect(out.profiles.map((p) => p.order), [0, 1]);
+      expect(out.profiles.last.scriptId, 9);
+      expect(out.profiles.last.url, 'https://example.org/$a');
+      expect(out.configMap?['currentProfileId'], a);
+      for (final bad in [
+        a.toString(),
+        a,
+        '../1',
+        '-1',
+        '01',
+        '9223372036854775808',
+      ]) {
+        await expectLater(
+          applyGateProfiles(
+            {
+              'profiles': [
+                rows.last,
+                {...rows.first, 'profileId': bad},
+              ],
+            },
+            native,
+            root.path,
+          ),
+          throwsFormatException,
+        );
+      }
+    },
+  );
 }
