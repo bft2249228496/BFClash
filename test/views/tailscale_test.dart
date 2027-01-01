@@ -156,7 +156,7 @@ void main() {
       find.textContaining('On · Waiting for wireless debugging'),
       findsOneWidget,
     );
-    expect(find.textContaining('renamed-nas'), findsOneWidget);
+    expect(find.textContaining('\nrenamed-nas\n'), findsOneWidget);
     await messenger.handlePlatformMessage(
       channel.name,
       const StandardMethodCodec().encodeMethodCall(
@@ -272,7 +272,7 @@ void main() {
         find.textContaining('On · Waiting for wireless debugging'),
         findsOneWidget,
       );
-      expect(find.textContaining('renamed-nas'), findsOneWidget);
+      expect(find.textContaining('\nrenamed-nas\n'), findsOneWidget);
 
       final stop = find.text('Stop ADB forwarding').first;
       await tester.ensureVisible(stop);
