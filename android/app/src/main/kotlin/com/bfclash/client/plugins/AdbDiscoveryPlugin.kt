@@ -13,7 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.net.NetworkInterface
 import java.util.Collections
 
-/** Temporary discovery of this device's Android wireless ADB services. */
+/** Discovery of this device's Android wireless ADB services. */
 class AdbDiscoveryPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     private lateinit var context: Context
     private lateinit var channel: MethodChannel
@@ -77,7 +77,6 @@ class AdbDiscoveryPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
             listeners.add(listener)
             nsd.discoverServices(type, NsdManager.PROTOCOL_DNS_SD, listener)
         }
-        handler.postDelayed({ if (generation == current) { stop(); channel.invokeMethod("expired", null) } }, 60 * 60 * 1000L)
     }
 
     @Suppress("DEPRECATION")

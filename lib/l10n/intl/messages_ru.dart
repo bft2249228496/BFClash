@@ -637,9 +637,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Введите содержимое правила",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "Разрешение на список приложений отклонено, поэтому установленные приложения недоступны. Предоставьте его вручную в системных настройках.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "Эта система не выдаёт список установленных приложений без разрешения. Предоставьте его, чтобы настроить прокси для отдельных приложений.",
     ),
@@ -1387,22 +1388,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "tabAnimationDesc": MessageLookupByLibrary.simpleMessage(
       "Действует только в мобильном виде",
     ),
-    "tailnetAdb": MessageLookupByLibrary.simpleMessage("Временная отладка ADB"),
+    "tailnetAdb": MessageLookupByLibrary.simpleMessage("Отладка ADB"),
     "tailnetAdbCloseUnknown": MessageLookupByLibrary.simpleMessage(
       "Не удалось подтвердить отключение; повторите попытку",
     ),
     "tailnetAdbDescription": MessageLookupByLibrary.simpleMessage(
-      "Подключение только для выбранного устройства, до 60 минут. После включения откройте сопряжение беспроводной отладки Android. Порты определяются автоматически.",
+      "Подключиться может только выбранное устройство. Ограничения по времени нет. После работы отключите перенаправление вручную. Для первого сопряжения откройте экран сопряжения беспроводной отладки Android. Порты определяются автоматически.",
     ),
     "tailnetAdbInactive": MessageLookupByLibrary.simpleMessage("Выключено"),
     "tailnetAdbInvalid": MessageLookupByLibrary.simpleMessage(
       "Введите порт от 1 до 65535.",
     ),
     "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage(
-      "Включить временную отладку",
+      "Включить перенаправление ADB",
     ),
     "tailnetAdbPageLifetime": MessageLookupByLibrary.simpleMessage(
-      "Работает в фоне до 60 минут (можно отключить вручную на этой странице)",
+      "После выхода с этой страницы перенаправление работает без ограничения времени. Отключить его можно здесь.",
     ),
     "tailnetAdbPort": MessageLookupByLibrary.simpleMessage(
       "Порт беспроводной отладки",

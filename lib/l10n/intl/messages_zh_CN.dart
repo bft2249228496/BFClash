@@ -964,20 +964,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab": MessageLookupByLibrary.simpleMessage("标签页"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("选项卡动画"),
     "tabAnimationDesc": MessageLookupByLibrary.simpleMessage("仅在移动视图中有效"),
-    "tailnetAdb": MessageLookupByLibrary.simpleMessage("临时 ADB 调试"),
+    "tailnetAdb": MessageLookupByLibrary.simpleMessage("ADB 调试"),
     "tailnetAdbCloseUnknown": MessageLookupByLibrary.simpleMessage(
       "关闭状态无法确认，请重试关闭",
     ),
     "tailnetAdbDescription": MessageLookupByLibrary.simpleMessage(
-      "仅允许选中的设备连接，最长开放 60 分钟。开启后进入手机的无线调试配对页面；程序会自动发现端口，无需返回本页输入。",
+      "仅允许选中的设备连接。转发不会自动到期，用完请手动关闭。首次配对时，请打开系统无线调试配对页面，端口会自动发现。",
     ),
     "tailnetAdbInactive": MessageLookupByLibrary.simpleMessage("未开启"),
     "tailnetAdbInvalid": MessageLookupByLibrary.simpleMessage(
       "请输入 1 到 65535 之间的端口。",
     ),
-    "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage("启用临时调试"),
+    "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage("开启 ADB 转发"),
     "tailnetAdbPageLifetime": MessageLookupByLibrary.simpleMessage(
-      "后台持续保持，最长 60 分钟（离开页面不中断，可随时在此关闭）",
+      "离开此页后继续转发，无时间限制。可在此手动关闭。",
     ),
     "tailnetAdbPort": MessageLookupByLibrary.simpleMessage("无线调试端口"),
     "tailnetAdbPorts": MessageLookupByLibrary.simpleMessage("已开放端口"),

@@ -161,7 +161,7 @@ func (t *appTailnetOutbound) StartADBForward(ctx context.Context, peer netip.Add
 		_ = listener.Close()
 		return err
 	}
-	forwardCtx, cancel := context.WithTimeout(context.Background(), 60*time.Minute)
+	forwardCtx, cancel := context.WithCancel(context.Background())
 	t.adbForwards[port] = adbForwardState{cancel: cancel, forward: forward, fixed: fixed}
 	go func() {
 		forward.serve(forwardCtx)

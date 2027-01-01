@@ -6005,20 +6005,20 @@ class AppLocalizations {
     );
   }
 
-  /// `Temporary ADB debugging`
+  /// `ADB debugging`
   String get tailnetAdb {
     return Intl.message(
-      'Temporary ADB debugging',
+      'ADB debugging',
       name: 'tailnetAdb',
       desc: '',
       args: [],
     );
   }
 
-  /// `Only the selected device can connect for up to 60 minutes. After starting, open Android wireless debugging pairing. Ports are discovered automatically.`
+  /// `Only the selected device can connect. Forwarding has no time limit. Stop it manually when finished. For first-time pairing, open Android wireless debugging pairing. Ports are discovered automatically.`
   String get tailnetAdbDescription {
     return Intl.message(
-      'Only the selected device can connect for up to 60 minutes. After starting, open Android wireless debugging pairing. Ports are discovered automatically.',
+      'Only the selected device can connect. Forwarding has no time limit. Stop it manually when finished. For first-time pairing, open Android wireless debugging pairing. Ports are discovered automatically.',
       name: 'tailnetAdbDescription',
       desc: '',
       args: [],
@@ -6035,10 +6035,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Start temporary debugging`
+  /// `Start ADB forwarding`
   String get tailnetAdbOpen {
     return Intl.message(
-      'Start temporary debugging',
+      'Start ADB forwarding',
       name: 'tailnetAdbOpen',
       desc: '',
       args: [],
@@ -6110,10 +6110,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Keeps running in background for up to 60 minutes (can be stopped manually here)`
+  /// `Forwarding continues after you leave this page. No time limit. Stop it here when finished.`
   String get tailnetAdbPageLifetime {
     return Intl.message(
-      'Keeps running in background for up to 60 minutes (can be stopped manually here)',
+      'Forwarding continues after you leave this page. No time limit. Stop it here when finished.',
       name: 'tailnetAdbPageLifetime',
       desc: '',
       args: [],

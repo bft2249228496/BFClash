@@ -1112,20 +1112,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "tab": MessageLookupByLibrary.simpleMessage("タブ"),
     "tabAnimation": MessageLookupByLibrary.simpleMessage("タブアニメーション"),
     "tabAnimationDesc": MessageLookupByLibrary.simpleMessage("モバイル表示でのみ有効です"),
-    "tailnetAdb": MessageLookupByLibrary.simpleMessage("一時 ADB デバッグ"),
+    "tailnetAdb": MessageLookupByLibrary.simpleMessage("ADB デバッグ"),
     "tailnetAdbCloseUnknown": MessageLookupByLibrary.simpleMessage(
       "停止を確認できません。もう一度停止してください",
     ),
     "tailnetAdbDescription": MessageLookupByLibrary.simpleMessage(
-      "選択したデバイスのみ最大60分間接続できます。開始後、Androidのワイヤレスデバッグのペア設定画面を開いてください。ポートは自動検出されます。",
+      "選択したデバイスのみ接続できます。時間制限はありません。使用後は手動で停止してください。初回はワイヤレスデバッグのペア設定画面を開くと、ポートが自動検出されます。",
     ),
     "tailnetAdbInactive": MessageLookupByLibrary.simpleMessage("オフ"),
     "tailnetAdbInvalid": MessageLookupByLibrary.simpleMessage(
       "1〜65535 のポートを入力してください。",
     ),
-    "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage("一時デバッグを開始"),
+    "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage("ADB 転送を開始"),
     "tailnetAdbPageLifetime": MessageLookupByLibrary.simpleMessage(
-      "バックグラウンドで最大60分間維持されます（この画面でいつでも停止可能）",
+      "この画面を離れても時間制限なしで転送します。ここで停止できます。",
     ),
     "tailnetAdbPort": MessageLookupByLibrary.simpleMessage("ワイヤレスデバッグポート"),
     "tailnetAdbPorts": MessageLookupByLibrary.simpleMessage("開放中のポート"),

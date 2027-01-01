@@ -625,9 +625,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "inputRuleContent": MessageLookupByLibrary.simpleMessage(
       "Enter the rule content",
     ),
-    "installedAppsPermissionDeniedMessage": MessageLookupByLibrary.simpleMessage(
-      "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
-    ),
+    "installedAppsPermissionDeniedMessage":
+        MessageLookupByLibrary.simpleMessage(
+          "The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.",
+        ),
     "installedAppsPermissionDesc": MessageLookupByLibrary.simpleMessage(
       "This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.",
     ),
@@ -1337,24 +1338,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "tabAnimationDesc": MessageLookupByLibrary.simpleMessage(
       "Only effective in mobile view",
     ),
-    "tailnetAdb": MessageLookupByLibrary.simpleMessage(
-      "Temporary ADB debugging",
-    ),
+    "tailnetAdb": MessageLookupByLibrary.simpleMessage("ADB debugging"),
     "tailnetAdbCloseUnknown": MessageLookupByLibrary.simpleMessage(
       "Unable to confirm closure; try stopping again",
     ),
     "tailnetAdbDescription": MessageLookupByLibrary.simpleMessage(
-      "Only the selected device can connect for up to 60 minutes. After starting, open Android wireless debugging pairing. Ports are discovered automatically.",
+      "Only the selected device can connect. Forwarding has no time limit. Stop it manually when finished. For first-time pairing, open Android wireless debugging pairing. Ports are discovered automatically.",
     ),
     "tailnetAdbInactive": MessageLookupByLibrary.simpleMessage("Off"),
     "tailnetAdbInvalid": MessageLookupByLibrary.simpleMessage(
       "Enter a port between 1 and 65535.",
     ),
     "tailnetAdbOpen": MessageLookupByLibrary.simpleMessage(
-      "Start temporary debugging",
+      "Start ADB forwarding",
     ),
     "tailnetAdbPageLifetime": MessageLookupByLibrary.simpleMessage(
-      "Keeps running in background for up to 60 minutes (can be stopped manually here)",
+      "Forwarding continues after you leave this page. No time limit. Stop it here when finished.",
     ),
     "tailnetAdbPort": MessageLookupByLibrary.simpleMessage(
       "Wireless debugging port",

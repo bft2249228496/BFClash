@@ -146,17 +146,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Off'), findsOneWidget);
-    final start = find.widgetWithText(TextButton, 'Temporary ADB debugging');
+    final start = find.widgetWithText(TextButton, 'ADB debugging');
     await tester.ensureVisible(start);
     await tester.tap(start);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Start temporary debugging'));
+    await tester.tap(find.text('Start ADB forwarding'));
     await tester.pumpAndSettle();
     expect(
       find.textContaining('On · Waiting for wireless debugging'),
       findsOneWidget,
     );
-    expect(find.textContaining('renamed-nas ·'), findsOneWidget);
+    expect(find.textContaining('renamed-nas'), findsOneWidget);
     await messenger.handlePlatformMessage(
       channel.name,
       const StandardMethodCodec().encodeMethodCall(
@@ -165,6 +165,8 @@ void main() {
       (_) {},
     );
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(minutes: 61));
+    expect(TailscaleAdbSession.instance.isActive, isTrue);
     expect(find.textContaining('Open ports: 45678'), findsOneWidget);
     await messenger.handlePlatformMessage(
       channel.name,
@@ -195,9 +197,14 @@ void main() {
     await tester.ensureVisible(start);
     await tester.tap(start);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Start temporary debugging'));
+    await tester.tap(find.text('Start ADB forwarding'));
     await tester.pumpAndSettle();
-    await tester.pump(const Duration(minutes: 60));
+    await tester.pump(const Duration(hours: 24));
+    await tester.pumpAndSettle();
+    expect(TailscaleAdbSession.instance.isActive, isTrue);
+    expect(find.textContaining('No time limit'), findsOneWidget);
+    await tester.ensureVisible(stop);
+    await tester.tap(stop);
     await tester.pumpAndSettle();
     expect(find.text('Off'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
@@ -233,11 +240,11 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final start = find.widgetWithText(TextButton, 'Temporary ADB debugging');
+      final start = find.widgetWithText(TextButton, 'ADB debugging');
       await tester.ensureVisible(start);
       await tester.tap(start);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Start temporary debugging'));
+      await tester.tap(find.text('Start ADB forwarding'));
       await tester.pumpAndSettle();
       expect(
         find.textContaining('On · Waiting for wireless debugging'),
@@ -265,7 +272,7 @@ void main() {
         find.textContaining('On · Waiting for wireless debugging'),
         findsOneWidget,
       );
-      expect(find.textContaining('renamed-nas ·'), findsOneWidget);
+      expect(find.textContaining('renamed-nas'), findsOneWidget);
 
       final stop = find.text('Stop ADB forwarding').first;
       await tester.ensureVisible(stop);

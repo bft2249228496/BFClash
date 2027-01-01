@@ -14,18 +14,13 @@ class TailscaleAdbSession with ChangeNotifier {
   static final TailscaleAdbSession instance = TailscaleAdbSession._();
   TailscaleAdbSession._();
 
-  static const sessionDuration = Duration(minutes: 60);
-
   final _discovery = const MethodChannel('$packageName/adb-discovery');
   Future<void> _queue = Future.value();
   String? _peer;
   String? _peerName;
   final Set<int> _ports = {};
-  DateTime? _expiresAt;
   bool _closeUnconfirmed = false;
   int _generation = 0;
-  Timer? _expiryTimer;
-  Timer? _countdownTimer;
   Future<void>? _closing;
   CoreController? _core;
 
@@ -36,7 +31,6 @@ class TailscaleAdbSession with ChangeNotifier {
     ..._ports.difference(_connectPorts),
     if (_connectPorts.isNotEmpty) 43785,
   });
-  DateTime? get expiresAt => _expiresAt;
   bool get closeUnconfirmed => _closeUnconfirmed;
   bool get isActive => _peer != null;
 
@@ -59,11 +53,9 @@ class TailscaleAdbSession with ChangeNotifier {
     _queue = Future.value();
     _discovery.setMethodCallHandler((call) async {
       if (generation != _generation) return;
-      if (call.method == 'expired' || call.method == 'error') {
+      if (call.method == 'error') {
         await end();
-        if (call.method == 'error') {
-          onError?.call('error');
-        }
+        onError?.call('error');
         notifyListeners();
         return;
       }
@@ -121,14 +113,6 @@ class TailscaleAdbSession with ChangeNotifier {
       await end();
       return;
     }
-    _expiresAt = DateTime.now().add(sessionDuration);
-    _countdownTimer?.cancel();
-    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (_) {
-      notifyListeners();
-    });
-    _expiryTimer = Timer(sessionDuration, () {
-      unawaited(end().then((_) => notifyListeners()).catchError((_) {}));
-    });
     notifyListeners();
   }
 
@@ -137,15 +121,10 @@ class TailscaleAdbSession with ChangeNotifier {
   }
 
   Future<void> _close() async {
-    _countdownTimer?.cancel();
-    _countdownTimer = null;
-    _expiryTimer?.cancel();
-    _expiryTimer = null;
     _generation++;
     if (_peer == null && !_closeUnconfirmed) return;
     _peer = null;
     _peerName = null;
-    _expiresAt = null;
     _ports.clear();
     _connectPorts.clear();
     _closeUnconfirmed = true;
@@ -173,14 +152,9 @@ class TailscaleAdbSession with ChangeNotifier {
 
   @visibleForTesting
   void resetForTesting() {
-    _countdownTimer?.cancel();
-    _countdownTimer = null;
-    _expiryTimer?.cancel();
-    _expiryTimer = null;
     _generation++;
     _peer = null;
     _peerName = null;
-    _expiresAt = null;
     _ports.clear();
     _connectPorts.clear();
     _closeUnconfirmed = false;
@@ -680,7 +654,7 @@ class _TailscaleViewState extends ConsumerState<TailscaleView>
                       ? labels.tailnetAdbCloseUnknown
                       : !_adbSession.isActive
                       ? labels.tailnetAdbInactive
-                      : '${_adbSession.ports.isEmpty ? labels.tailnetAdbWaiting : labels.tailnetAdbReady}\n${_adbSession.peerName ?? ''} · ${_adbCountdown()}${_adbSession.ports.isEmpty ? '' : '\n${labels.tailnetAdbPorts}: ${(_adbSession.ports.toList()..sort()).join(', ')}'}\n${labels.tailnetAdbPageLifetime}',
+                      : '${_adbSession.ports.isEmpty ? labels.tailnetAdbWaiting : labels.tailnetAdbReady}\n${_adbSession.peerName ?? ''}${_adbSession.ports.isEmpty ? '' : '\n${labels.tailnetAdbPorts}: ${(_adbSession.ports.toList()..sort()).join(', ')}'}\n${labels.tailnetAdbPageLifetime}',
                 ),
               ),
             const SizedBox(height: 16),
@@ -735,15 +709,5 @@ class _TailscaleViewState extends ConsumerState<TailscaleView>
         ],
       ),
     );
-  }
-
-  String _adbCountdown() {
-    final expiresAt = _adbSession.expiresAt;
-    if (expiresAt == null) return '60:00';
-    final seconds = expiresAt
-        .difference(DateTime.now())
-        .inSeconds
-        .clamp(0, 3600);
-    return '${(seconds ~/ 60).toString().padLeft(2, '0')}:${(seconds % 60).toString().padLeft(2, '0')}';
   }
 }
